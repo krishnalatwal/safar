@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace YOUR-DOMAIN.example with the live domain after deploying. -->
+<!-- Live domain: https://safar-inky.vercel.app -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://YOUR-DOMAIN.example/</loc><priority>1.0</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/destinations</loc><priority>0.9</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/packages</loc><priority>0.9</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/stories</loc><priority>0.8</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/about</loc><priority>0.7</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/gallery</loc><priority>0.7</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/faq</loc><priority>0.6</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/enquiry</loc><priority>0.6</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/packages/kerala-backwaters</loc><priority>0.8</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/packages/manali-himalaya</loc><priority>0.8</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/packages/royal-rajasthan</loc><priority>0.8</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/packages/goa-coast</loc><priority>0.8</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/packages/bali-island</loc><priority>0.8</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/packages/dubai-skyline</loc><priority>0.8</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/packages/thailand-trio</loc><priority>0.8</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/stories/kerala-backwaters-guide</loc><priority>0.7</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/stories/manali-in-winter</loc><priority>0.7</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/stories/rajasthan-seven-days</loc><priority>0.7</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/stories/bali-on-a-budget</loc><priority>0.7</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/stories/packing-for-the-himalayas</loc><priority>0.7</priority></url>
-  <url><loc>https://YOUR-DOMAIN.example/stories/goa-beyond-the-beach</loc><priority>0.7</priority></url>
+  <url><loc>https://safar-inky.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://safar-inky.vercel.app/destinations</loc><priority>0.9</priority></url>
+  <url><loc>https://safar-inky.vercel.app/packages</loc><priority>0.9</priority></url>
+  <url><loc>https://safar-inky.vercel.app/stories</loc><priority>0.8</priority></url>
+  <url><loc>https://safar-inky.vercel.app/about</loc><priority>0.7</priority></url>
+  <url><loc>https://safar-inky.vercel.app/gallery</loc><priority>0.7</priority></url>
+  <url><loc>https://safar-inky.vercel.app/faq</loc><priority>0.6</priority></url>
+  <url><loc>https://safar-inky.vercel.app/enquiry</loc><priority>0.6</priority></url>
+  <url><loc>https://safar-inky.vercel.app/packages/kerala-backwaters</loc><priority>0.8</priority></url>
+  <url><loc>https://safar-inky.vercel.app/packages/manali-himalaya</loc><priority>0.8</priority></url>
+  <url><loc>https://safar-inky.vercel.app/packages/royal-rajasthan</loc><priority>0.8</priority></url>
+  <url><loc>https://safar-inky.vercel.app/packages/goa-coast</loc><priority>0.8</priority></url>
+  <url><loc>https://safar-inky.vercel.app/packages/bali-island</loc><priority>0.8</priority></url>
+  <url><loc>https://safar-inky.vercel.app/packages/dubai-skyline</loc><priority>0.8</priority></url>
+  <url><loc>https://safar-inky.vercel.app/packages/thailand-trio</loc><priority>0.8</priority></url>
+  <url><loc>https://safar-inky.vercel.app/stories/kerala-backwaters-guide</loc><priority>0.7</priority></url>
+  <url><loc>https://safar-inky.vercel.app/stories/manali-in-winter</loc><priority>0.7</priority></url>
+  <url><loc>https://safar-inky.vercel.app/stories/rajasthan-seven-days</loc><priority>0.7</priority></url>
+  <url><loc>https://safar-inky.vercel.app/stories/bali-on-a-budget</loc><priority>0.7</priority></url>
+  <url><loc>https://safar-inky.vercel.app/stories/packing-for-the-himalayas</loc><priority>0.7</priority></url>
+  <url><loc>https://safar-inky.vercel.app/stories/goa-beyond-the-beach</loc><priority>0.7</priority></url>
 </urlset>
