@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { packages, packageBySlug, formatINR } from '../data/travel.js';
+import { useStore } from '../lib/store.jsx';
 
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/krishnalatwal.official@gmail.com';
 
@@ -10,6 +11,7 @@ const labelClass = 'mb-2 block text-sm font-semibold text-ink/80';
 const errorClass = 'mt-1.5 text-sm font-medium text-clay-dark';
 
 export default function Enquiry() {
+  const { money } = useStore();
   const [params] = useSearchParams();
   const preselected = params.get('package') || '';
 
@@ -133,7 +135,7 @@ export default function Enquiry() {
               <option value="">Choose a package…</option>
               {packages.map((p) => (
                 <option key={p.slug} value={p.slug}>
-                  {p.title} — {p.durationDays} days, {formatINR(p.price)}/person
+                  {p.title} — {p.durationDays} days, {money(p.price)}/person
                 </option>
               ))}
               <option value="custom">Custom trip — build me something</option>
@@ -142,7 +144,7 @@ export default function Enquiry() {
             {chosen && (
               <p className="mt-2 text-sm text-ink/60">
                 {chosen.durationDays} days · {chosen.groupSize.toLowerCase()} · from{' '}
-                <span className="font-semibold text-pine">{formatINR(chosen.price)}</span> per person, taxes included.
+                <span className="font-semibold text-pine">{money(chosen.price)}</span> per person, taxes included.
               </p>
             )}
           </div>

@@ -6,9 +6,9 @@ import {
   destinations,
   packages,
   testimonials,
-  formatINR,
-  destinationBySlug,
 } from '../data/travel.js';
+import { useStore } from '../lib/store.jsx';
+import { PackageGridCard } from '../components/ui.jsx';
 
 const featured = ['kerala', 'rajasthan', 'bali'].map((s) => destinations.find((d) => d.slug === s));
 const popular = packages.slice(0, 4);
@@ -37,6 +37,7 @@ const whyPoints = [
 ];
 
 export default function Home() {
+  const { money } = useStore();
   return (
     <>
       {/* ---------- Hero ---------- */}
@@ -76,7 +77,7 @@ export default function Home() {
           <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-cream/25 pt-6">
             {[
               ['12k+', 'travellers hosted'],
-              ['4.9 / 5', 'average trip rating'],
+              ['4.7 / 5', 'average trip rating'],
               ['7', 'hand-built routes'],
             ].map(([v, l]) => (
               <div key={l}>
@@ -135,7 +136,7 @@ export default function Home() {
                 </ul>
                 <p className="mt-6 text-ink/70">
                   Best season <span className="font-semibold text-ink">{d.bestSeason}</span>
-                  {' · '}from <span className="font-display text-2xl font-semibold text-pine">{formatINR(d.startingPrice)}</span>
+                  {' · '}from <span className="font-display text-2xl font-semibold text-pine">{money(d.startingPrice)}</span>
                 </p>
               </div>
             </article>
@@ -186,34 +187,7 @@ export default function Home() {
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {popular.map((p) => (
-            <Link
-              key={p.slug}
-              to={`/packages/${p.slug}`}
-              className="group flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_10px_40px_rgba(14,47,44,0.08)] transition-transform duration-300 hover:-translate-y-1.5"
-            >
-              <div className="relative overflow-hidden">
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <span className="absolute bottom-4 left-4 rounded-full bg-ink/70 px-3.5 py-1.5 text-xs font-semibold text-cream backdrop-blur">
-                  {p.durationDays} days
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-semibold uppercase tracking-widest text-clay">
-                  {destinationBySlug(p.destinationSlug)?.name}
-                </p>
-                <h3 className="mt-2 font-display text-[1.35rem] font-medium leading-snug">{p.title}</h3>
-                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink/70">{p.summary}</p>
-                <p className="mt-auto pt-5 text-ink/70">
-                  from <span className="font-display text-2xl font-semibold text-pine">{formatINR(p.price)}</span>
-                  <span className="text-sm"> / person</span>
-                </p>
-              </div>
-            </Link>
+            <PackageGridCard key={p.slug} pkg={p} />
           ))}
         </div>
       </section>

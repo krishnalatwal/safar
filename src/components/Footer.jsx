@@ -23,6 +23,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5">
             <li><Link className="hover:text-sand" to="/destinations">Destinations</Link></li>
             <li><Link className="hover:text-sand" to="/packages">Packages</Link></li>
+            <li><Link className="hover:text-sand" to="/saved">Saved trips</Link></li>
             <li><Link className="hover:text-sand" to="/enquiry">Plan my trip</Link></li>
           </ul>
           <p className="mt-8 text-xs font-semibold uppercase tracking-[0.22em] text-cream/50">Popular right now</p>

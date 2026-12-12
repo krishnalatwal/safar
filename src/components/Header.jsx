@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useStore } from '../lib/store.jsx';
 
 const links = [
   { to: '/', label: 'Home' },
@@ -7,11 +8,76 @@ const links = [
   { to: '/packages', label: 'Packages' },
 ];
 
+/** INR / USD switch. USD uses a fixed demo rate (see data/travel.js). */
+function CurrencyToggle({ onHero }) {
+  const { currency, setCurrency } = useStore();
+  const base = onHero ? 'border-cream/40 text-cream' : 'border-ink/15 text-ink';
+  const active = onHero ? 'bg-cream text-ink' : 'bg-pine text-cream';
+  const idle = onHero ? 'text-cream/75 hover:text-cream' : 'text-ink/60 hover:text-ink';
+  return (
+    <div
+      className={`flex items-center rounded-full border p-0.5 text-xs font-bold ${base}`}
+      role="group"
+      aria-label="Display currency (USD at a demo rate)"
+      title="Prices in INR, or USD at a demo rate of ₹84 = $1"
+    >
+      {[
+        ['INR', '₹ INR'],
+        ['USD', '$ USD'],
+      ].map(([code, label]) => (
+        <button
+          key={code}
+          type="button"
+          onClick={() => setCurrency(code)}
+          aria-pressed={currency === code}
+          className={`rounded-full px-2.5 py-1 transition-colors ${currency === code ? active : idle}`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Heart link to /saved with a count badge. */
+function SavedLink({ onHero }) {
+  const { wishlist } = useStore();
+  const count = wishlist.length;
+  return (
+    <Link
+      to="/saved"
+      aria-label={`Saved trips${count ? ` (${count})` : ''}`}
+      title="Saved trips"
+      className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
+        onHero ? 'text-cream hover:bg-cream/15' : 'text-ink hover:bg-sand'
+      }`}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="h-5 w-5"
+        fill={count ? 'currentColor' : 'none'}
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z" />
+      </svg>
+      {count > 0 && (
+        <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-clay px-1 text-[11px] font-bold text-cream">
+          {count}
+        </span>
+      )}
+    </Link>
+  );
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { wishlist } = useStore();
   const location = useLocation();
-  const onHero = location.pathname === '/' && !scrolled;
+  const onHero = location.pathname === '/' && !scrolled && !open;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -36,7 +102,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8">
           {links.map((l) => (
             <NavLink
               key={l.to}
@@ -49,6 +115,8 @@ export default function Header() {
               {l.label}
             </NavLink>
           ))}
+          <CurrencyToggle onHero={onHero} />
+          <SavedLink onHero={onHero} />
           <Link
             to="/enquiry"
             className="rounded-full bg-clay px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-clay-dark"
@@ -57,27 +125,37 @@ export default function Header() {
           </Link>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          className="flex h-10 w-10 items-center justify-center md:hidden"
-        >
-          <span className="relative block h-4 w-6">
-            <span className={`absolute left-0 top-0 h-0.5 w-full bg-current transition-transform ${open ? 'translate-y-[7px] rotate-45' : ''}`} />
-            <span className={`absolute left-0 top-[7px] h-0.5 w-full bg-current transition-opacity ${open ? 'opacity-0' : ''}`} />
-            <span className={`absolute left-0 top-[14px] h-0.5 w-full bg-current transition-transform ${open ? '-translate-y-[7px] -rotate-45' : ''}`} />
-          </span>
-        </button>
+        <div className="flex items-center gap-1 lg:hidden">
+          <SavedLink onHero={onHero} />
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            className="flex h-10 w-10 items-center justify-center"
+          >
+            <span className="relative block h-4 w-6">
+              <span className={`absolute left-0 top-0 h-0.5 w-full bg-current transition-transform ${open ? 'translate-y-[7px] rotate-45' : ''}`} />
+              <span className={`absolute left-0 top-[7px] h-0.5 w-full bg-current transition-opacity ${open ? 'opacity-0' : ''}`} />
+              <span className={`absolute left-0 top-[14px] h-0.5 w-full bg-current transition-transform ${open ? '-translate-y-[7px] -rotate-45' : ''}`} />
+            </span>
+          </button>
+        </div>
       </div>
 
       {open && (
-        <nav className="border-t border-ink/10 bg-cream px-5 pb-6 pt-2 text-ink md:hidden">
+        <nav className="border-t border-ink/10 bg-cream px-5 pb-6 pt-2 text-ink lg:hidden">
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.to === '/'} className="block py-3 font-display text-2xl">
               {l.label}
             </NavLink>
           ))}
+          <NavLink to="/saved" className="block py-3 font-display text-2xl">
+            Saved trips{wishlist.length ? ` (${wishlist.length})` : ''}
+          </NavLink>
+          <div className="flex items-center justify-between py-3">
+            <span className="text-sm font-semibold text-ink/70">Prices in</span>
+            <CurrencyToggle onHero={false} />
+          </div>
           <Link
             to="/enquiry"
             className="mt-3 block rounded-full bg-clay px-5 py-3 text-center font-semibold text-cream"

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { destinations, packages, formatINR } from '../data/travel.js';
+import { destinations, packages } from '../data/travel.js';
+import { useStore } from '../lib/store.jsx';
 
 const filters = [
   { key: 'all', label: 'All destinations' },
@@ -9,6 +10,7 @@ const filters = [
 ];
 
 export default function Destinations() {
+  const { money } = useStore();
   const [filter, setFilter] = useState('all');
   const shown = destinations.filter((d) => filter === 'all' || d.type === filter);
 
@@ -81,7 +83,7 @@ export default function Destinations() {
                     </div>
                     <div className="flex justify-between">
                       <dt className="text-ink/55">Trips from</dt>
-                      <dd className="font-display text-lg font-semibold text-pine">{formatINR(d.startingPrice)}</dd>
+                      <dd className="font-display text-lg font-semibold text-pine">{money(d.startingPrice)}</dd>
                     </div>
                   </dl>
                   {pkg && (

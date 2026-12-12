@@ -106,7 +106,6 @@ export const packages = [
     title: 'Kerala Backwaters & Hills',
     durationDays: 5,
     price: 18999,
-    rating: 4.9,
     groupSize: 'Max 12 travellers',
     image: img('1593693397690-362cb9666fc2', 1600),
     summary:
@@ -127,7 +126,6 @@ export const packages = [
     title: 'Manali & the High Himalaya',
     durationDays: 6,
     price: 21999,
-    rating: 4.8,
     groupSize: 'Max 10 travellers',
     image: img('1573398643956-2b9e6ade3456', 1600),
     summary:
@@ -149,7 +147,6 @@ export const packages = [
     title: 'Royal Rajasthan: Jaipur to Udaipur',
     durationDays: 7,
     price: 27999,
-    rating: 4.9,
     groupSize: 'Max 12 travellers',
     image: img('1599661046289-e31897846e41', 1600),
     summary:
@@ -172,7 +169,6 @@ export const packages = [
     title: 'Goa Slow Coast',
     durationDays: 4,
     price: 14999,
-    rating: 4.7,
     groupSize: 'Max 14 travellers',
     image: img('1614082242765-7c98ca0f3df3', 1600),
     summary:
@@ -192,7 +188,6 @@ export const packages = [
     title: 'Bali Island Escape',
     durationDays: 5,
     price: 42999,
-    rating: 4.9,
     groupSize: 'Max 12 travellers',
     image: img('1512100356356-de1b84283e18', 1600),
     summary:
@@ -213,7 +208,6 @@ export const packages = [
     title: 'Dubai Skyline & Desert',
     durationDays: 4,
     price: 38999,
-    rating: 4.8,
     groupSize: 'Max 16 travellers',
     image: img('1518684079-3c830dcef090', 1600),
     summary:
@@ -233,7 +227,6 @@ export const packages = [
     title: 'Thailand: Bangkok, Krabi & Islands',
     durationDays: 5,
     price: 34999,
-    rating: 4.8,
     groupSize: 'Max 14 travellers',
     image: img('1528181304800-259b08848526', 1600),
     summary:
@@ -275,3 +268,140 @@ export const formatINR = (n) => '₹' + n.toLocaleString('en-IN');
 
 export const destinationBySlug = (slug) => destinations.find((d) => d.slug === slug);
 export const packageBySlug = (slug) => packages.find((p) => p.slug === slug);
+
+/* ------------------------------------------------------------------ */
+/* Phase 2 — trip types, reviews, departures, currency                */
+/* ------------------------------------------------------------------ */
+
+export const TRIP_TYPES = [
+  { key: 'honeymoon', label: 'Honeymoon' },
+  { key: 'family', label: 'Family' },
+  { key: 'adventure', label: 'Adventure' },
+  { key: 'budget', label: 'Budget' },
+  { key: 'luxury', label: 'Luxury' },
+];
+
+export const tripTypeLabel = (key) => TRIP_TYPES.find((t) => t.key === key)?.label || key;
+
+// Trip-type tags + traveller reviews, merged into each package below.
+const packageExtras = {
+  'kerala-backwaters': {
+    tags: ['honeymoon', 'family'],
+    reviews: [
+      { name: 'Meera Kapoor', stars: 5, when: 'December 2025', text: 'The houseboat night alone was worth it — dinner on deck, fireflies over the water, total silence. The Munnar tea walk the next day was the perfect contrast.' },
+      { name: 'Sandeep Rao', stars: 5, when: 'November 2025', text: 'Booked for my parents in their sixties. The pace was gentle, the driver patient, and the Fort Kochi homestay felt like family.' },
+      { name: 'Kavitha Menon', stars: 5, when: 'January 2026', text: 'I am from Kerala and still discovered places I had never seen. The Kathakali evening with the makeup session was unforgettable.' },
+      { name: 'Arvind Joshi', stars: 4, when: 'October 2025', text: 'Beautifully organised from start to finish. Only wish we had one more night on the backwaters — the days flew by.' },
+    ],
+  },
+  'manali-himalaya': {
+    tags: ['adventure', 'family'],
+    reviews: [
+      { name: 'Rohan Mehta', stars: 5, when: 'June 2025', text: 'Atal Tunnel day felt like entering another planet. Small group, zero tourist-trap stops, and a guide who knew every village by name.' },
+      { name: 'Ishita Verma', stars: 5, when: 'May 2025', text: 'Old Manali mornings, a bonfire by the Beas, paragliding in Solang — the best week of my year. Cosy cottages, great food.' },
+      { name: 'Nikhil Bhatt', stars: 4, when: 'September 2025', text: 'Weather closed one road for half a day and the team reshuffled the plan without any fuss. That is when you know a company is good.' },
+    ],
+  },
+  'royal-rajasthan': {
+    tags: ['family', 'luxury'],
+    reviews: [
+      { name: 'Aditya Malhotra', stars: 5, when: 'February 2026', text: 'Amber Fort at dawn with no crowds, then a haveli rooftop dinner. Every hotel felt like a palace, yet the price stayed honest.' },
+      { name: 'Ritu Agarwal', stars: 5, when: 'December 2025', text: 'Three cities in seven days sounds rushed — it never felt that way. The guides in each city were superb storytellers.' },
+      { name: 'Kabir Anand', stars: 5, when: 'January 2026', text: 'The Ranakpur stop on the drive to Udaipur was a masterstroke. Marble carving like nothing I have ever seen.' },
+      { name: 'Deepa Nambiar', stars: 4, when: 'November 2025', text: 'Loved Jodhpur’s blue lanes. Two long drive days, but the vehicle was comfortable and the stops were well timed.' },
+    ],
+  },
+  'goa-coast': {
+    tags: ['budget', 'honeymoon'],
+    reviews: [
+      { name: 'Tara D’Souza', stars: 5, when: 'January 2026', text: 'Finally, a Goa trip that is not just Baga. The Fontainhas walk and the spice-farm lunch were the real Goa.' },
+      { name: 'Manav Khanna', stars: 4, when: 'December 2025', text: 'Palolem at sunset, kayaking in the morning. A short trip, perfectly paced — I would add a day next time.' },
+      { name: 'Shruti Patil', stars: 5, when: 'February 2026', text: 'Went with my sister. The boutique stay was lovely and the team’s restaurant picks never missed.' },
+      { name: 'Joel Fernandes', stars: 4, when: 'November 2025', text: 'As a Goan living abroad, this felt like coming home properly. Only wish the Palolem evening had been longer.' },
+    ],
+  },
+  'bali-island': {
+    tags: ['honeymoon', 'luxury'],
+    reviews: [
+      { name: 'Priya & Arjun Nair', stars: 5, when: 'September 2025', text: 'Honeymoon perfection. Basing in Ubud meant no hotel-hopping, and Nusa Penida’s cliffs are even better than the photos.' },
+      { name: 'Ankit Desai', stars: 5, when: 'August 2025', text: 'Kecak dance at Uluwatu as the sun set — goosebumps. Our guide handled every transfer and ticket seamlessly.' },
+      { name: 'Farah Khan', stars: 5, when: 'October 2025', text: 'Rice terraces at sunrise, a spa afternoon, seafood at Jimbaran. I have already recommended Safar to three friends.' },
+      { name: 'Varun Chopra', stars: 4, when: 'July 2025', text: 'Wonderful trip. Nusa Penida’s roads are bumpy — the team warned us, and it was still absolutely worth it.' },
+    ],
+  },
+  'dubai-skyline': {
+    tags: ['family', 'luxury'],
+    reviews: [
+      { name: 'Harsh Vardhan', stars: 5, when: 'January 2026', text: 'Burj Khalifa at sunset, then the dunes the next day. The kids loved the desert camp; we loved not planning a thing.' },
+      { name: 'Neha Gupta', stars: 4, when: 'December 2025', text: 'Old Dubai and the souks were the surprise highlight. Central hotel and a huge breakfast spread.' },
+      { name: 'Imran Shaikh', stars: 5, when: 'February 2026', text: 'Four days, zero stress. Dhow cruise, abra ride, dune bashing — every transfer on time to the minute.' },
+      { name: 'Pooja Reddy', stars: 5, when: 'November 2025', text: 'Booked for a family of six across three generations. Everyone found their favourite day. That says everything.' },
+    ],
+  },
+  'thailand-trio': {
+    tags: ['budget', 'adventure'],
+    reviews: [
+      { name: 'Kunal Shah', stars: 5, when: 'January 2026', text: 'The Bangkok street-food walk on night one set the tone. The Phi Phi speedboat day was the best day of our honeymoon.' },
+      { name: 'Riya Thomas', stars: 5, when: 'December 2025', text: 'Temples and canals, then Railay’s cliffs. Having the domestic flight included made it all so easy.' },
+      { name: 'Sameer Kulkarni', stars: 4, when: 'November 2025', text: 'Great value for an international trip. Maya Bay viewpoint gets busy — go with the early boat, like Safar does.' },
+      { name: 'Anjali Bose', stars: 4, when: 'February 2026', text: 'Snorkelling in Pileh Lagoon, lunch on Phi Phi Don, sunset back in Ao Nang. Already planning the next one.' },
+    ],
+  },
+};
+
+packages.forEach((p) => Object.assign(p, packageExtras[p.slug]));
+
+/** Average star rating + review count, derived from the seeded reviews. */
+export function packageRating(pkg) {
+  const reviews = pkg?.reviews || [];
+  if (!reviews.length) return { average: 0, count: 0 };
+  const average = reviews.reduce((sum, r) => sum + r.stars, 0) / reviews.length;
+  return { average: Math.round(average * 10) / 10, count: reviews.length };
+}
+
+/** Group-size cap parsed from copy like "Max 12 travellers" (fallback 16). */
+export function groupCap(pkg) {
+  const m = /(\d+)/.exec(pkg?.groupSize || '');
+  return m ? Number(m[1]) : 16;
+}
+
+/**
+ * Next group departure dates: upcoming Saturdays, the first at least
+ * 12 days out so it is realistically bookable. Returns ISO date strings.
+ */
+export function upcomingDepartures(count = 4, from = new Date()) {
+  const dates = [];
+  const d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+  d.setDate(d.getDate() + 12);
+  while (d.getDay() !== 6) d.setDate(d.getDate() + 1); // next Saturday
+  for (let i = 0; i < count; i += 1) {
+    dates.push(toISODate(d));
+    d.setDate(d.getDate() + 7);
+  }
+  return dates;
+}
+
+export function toISODate(date) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** "2027-01-02" -> "Sat, 2 Jan 2027" (parsed as local, no TZ drift). */
+export function formatDateLong(iso) {
+  if (!iso) return '';
+  const [y, m, day] = iso.split('-').map(Number);
+  return new Date(y, m - 1, day).toLocaleDateString('en-IN', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
+/* Currency — INR is the real price; USD is a fixed demo rate. */
+export const USD_RATE = 84; // ₹84 = $1 (demo rate, final billing in INR)
+
+export function formatMoney(inr, currency = 'INR') {
+  if (currency === 'USD') return '$' + Math.round(inr / USD_RATE).toLocaleString('en-US');
+  return formatINR(inr);
+}
