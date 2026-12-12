@@ -86,13 +86,14 @@ export function TagChips({ tags = [], dark = false }) {
 
 /** "★ 4.8 · 4 reviews" line, derived from the seeded reviews. */
 export function RatingLine({ pkg, className = '' }) {
+  const { t } = useStore();
   const { average, count } = packageRating(pkg);
   if (!count) return null;
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <Stars value={average} />
       <span className="font-semibold">{average.toFixed(1)}</span>
-      <span className="opacity-70">({count} review{count === 1 ? '' : 's'})</span>
+      <span className="opacity-70">{t(count === 1 ? 'pkg.review' : 'pkg.reviews', { n: count })}</span>
     </span>
   );
 }
@@ -102,7 +103,7 @@ export function RatingLine({ pkg, className = '' }) {
  * The whole card links to the detail page; the heart sits above the link.
  */
 export function PackageGridCard({ pkg }) {
-  const { money } = useStore();
+  const { money, t } = useStore();
   const dest = destinationBySlug(pkg.destinationSlug);
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_10px_40px_rgba(14,47,44,0.08)] transition-transform duration-300 hover:-translate-y-1.5">
@@ -116,7 +117,7 @@ export function PackageGridCard({ pkg }) {
           />
         </Link>
         <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-ink/70 px-3.5 py-1.5 text-xs font-semibold text-cream backdrop-blur">
-          {pkg.durationDays} days
+          {t('pkg.days', { n: pkg.durationDays })}
         </span>
         <WishlistButton slug={pkg.slug} title={pkg.title} className="absolute right-4 top-4" />
       </div>
@@ -133,8 +134,8 @@ export function PackageGridCard({ pkg }) {
         </div>
         <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink/70">{pkg.summary}</p>
         <p className="mt-auto pt-5 text-ink/70">
-          from <span className="font-display text-2xl font-semibold text-pine">{money(pkg.price)}</span>
-          <span className="text-sm"> / person</span>
+          {t('pkg.from')} <span className="font-display text-2xl font-semibold text-pine">{money(pkg.price)}</span>
+          <span className="text-sm"> {t('pkg.perPerson')}</span>
         </p>
       </div>
     </article>

@@ -3,9 +3,17 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useStore } from '../lib/store.jsx';
 
 const links = [
-  { to: '/', label: 'Home' },
-  { to: '/destinations', label: 'Destinations' },
-  { to: '/packages', label: 'Packages' },
+  { to: '/', labelKey: 'nav.home' },
+  { to: '/destinations', labelKey: 'nav.destinations' },
+  { to: '/packages', labelKey: 'nav.packages' },
+  { to: '/stories', labelKey: 'nav.stories' },
+];
+
+// Extra pages shown in the mobile menu (footer carries them on desktop).
+const moreLinks = [
+  { to: '/about', labelKey: 'nav.about' },
+  { to: '/gallery', labelKey: 'nav.gallery' },
+  { to: '/faq', labelKey: 'nav.faq' },
 ];
 
 /** INR / USD switch. USD uses a fixed demo rate (see data/travel.js). */
@@ -39,15 +47,45 @@ function CurrencyToggle({ onHero }) {
   );
 }
 
+/** EN / हिन्दी switch for UI strings (content stays English). */
+function LangToggle({ onHero }) {
+  const { lang, setLang, t } = useStore();
+  const base = onHero ? 'border-cream/40 text-cream' : 'border-ink/15 text-ink';
+  const active = onHero ? 'bg-cream text-ink' : 'bg-pine text-cream';
+  const idle = onHero ? 'text-cream/75 hover:text-cream' : 'text-ink/60 hover:text-ink';
+  return (
+    <div
+      className={`flex items-center rounded-full border p-0.5 text-xs font-bold ${base}`}
+      role="group"
+      aria-label={t('nav.language')}
+    >
+      {[
+        ['en', 'EN'],
+        ['hi', 'हिन्दी'],
+      ].map(([code, label]) => (
+        <button
+          key={code}
+          type="button"
+          onClick={() => setLang(code)}
+          aria-pressed={lang === code}
+          className={`rounded-full px-2.5 py-1 transition-colors ${lang === code ? active : idle}`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /** Heart link to /saved with a count badge. */
 function SavedLink({ onHero }) {
-  const { wishlist } = useStore();
+  const { wishlist, t } = useStore();
   const count = wishlist.length;
   return (
     <Link
       to="/saved"
-      aria-label={`Saved trips${count ? ` (${count})` : ''}`}
-      title="Saved trips"
+      aria-label={`${t('nav.savedTrips')}${count ? ` (${count})` : ''}`}
+      title={t('nav.savedTrips')}
       className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
         onHero ? 'text-cream hover:bg-cream/15' : 'text-ink hover:bg-sand'
       }`}
@@ -75,7 +113,7 @@ function SavedLink({ onHero }) {
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { wishlist } = useStore();
+  const { wishlist, t } = useStore();
   const location = useLocation();
   const onHero = location.pathname === '/' && !scrolled && !open;
 
@@ -112,16 +150,17 @@ export default function Header() {
                 `text-sm font-medium tracking-wide transition-opacity hover:opacity-70 ${isActive ? 'underline underline-offset-8 decoration-clay decoration-2' : ''}`
               }
             >
-              {l.label}
+              {t(l.labelKey)}
             </NavLink>
           ))}
+          <LangToggle onHero={onHero} />
           <CurrencyToggle onHero={onHero} />
           <SavedLink onHero={onHero} />
           <Link
             to="/enquiry"
             className="rounded-full bg-clay px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-clay-dark"
           >
-            Plan my trip
+            {t('nav.planMyTrip')}
           </Link>
         </nav>
 
@@ -144,23 +183,27 @@ export default function Header() {
 
       {open && (
         <nav className="border-t border-ink/10 bg-cream px-5 pb-6 pt-2 text-ink lg:hidden">
-          {links.map((l) => (
+          {[...links, ...moreLinks].map((l) => (
             <NavLink key={l.to} to={l.to} end={l.to === '/'} className="block py-3 font-display text-2xl">
-              {l.label}
+              {t(l.labelKey)}
             </NavLink>
           ))}
           <NavLink to="/saved" className="block py-3 font-display text-2xl">
-            Saved trips{wishlist.length ? ` (${wishlist.length})` : ''}
+            {t('nav.savedTrips')}{wishlist.length ? ` (${wishlist.length})` : ''}
           </NavLink>
           <div className="flex items-center justify-between py-3">
-            <span className="text-sm font-semibold text-ink/70">Prices in</span>
+            <span className="text-sm font-semibold text-ink/70">{t('nav.language')}</span>
+            <LangToggle onHero={false} />
+          </div>
+          <div className="flex items-center justify-between py-3">
+            <span className="text-sm font-semibold text-ink/70">{t('nav.pricesIn')}</span>
             <CurrencyToggle onHero={false} />
           </div>
           <Link
             to="/enquiry"
             className="mt-3 block rounded-full bg-clay px-5 py-3 text-center font-semibold text-cream"
           >
-            Plan my trip
+            {t('nav.planMyTrip')}
           </Link>
         </nav>
       )}

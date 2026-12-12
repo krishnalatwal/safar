@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /book/
+Disallow: /saved
+
+# Replace YOUR-DOMAIN.example with the live domain after deploying,
+# then uncomment the next line:
+# Sitemap: https://YOUR-DOMAIN.example/sitemap.xml

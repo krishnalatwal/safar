@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
-  packageBySlug,
   destinationBySlug,
   packageRating,
   upcomingDepartures,
@@ -10,21 +9,26 @@ import {
 } from '../data/travel.js';
 import { useStore } from '../lib/store.jsx';
 import { RatingLine, Stars, TagChips, WishlistButton } from '../components/ui.jsx';
+import { usePageMeta } from '../lib/seo.js';
 
 export default function PackageDetail() {
   const { slug } = useParams();
-  const pkg = packageBySlug(slug);
-  const { money, currency } = useStore();
+  const { money, currency, findPackage, t } = useStore();
+  const pkg = findPackage(slug);
   const departures = useMemo(() => upcomingDepartures(4), []);
+  usePageMeta(
+    pkg ? `${pkg.title} — Safar Travel Co.` : 'Package — Safar Travel Co.',
+    pkg?.summary
+  );
   const [chosenDate, setChosenDate] = useState('');
 
   if (!pkg) {
     return (
       <section className="mx-auto max-w-6xl px-5 pb-24 pt-44 text-center sm:px-8">
-        <h1 className="font-display text-4xl font-medium">That journey has wandered off</h1>
-        <p className="mt-4 text-ink/70">The package you are looking for does not exist (yet).</p>
+        <h1 className="font-display text-4xl font-medium">{t('detail.notFoundTitle')}</h1>
+        <p className="mt-4 text-ink/70">{t('detail.notFoundText')}</p>
         <Link to="/packages" className="mt-8 inline-block rounded-full bg-clay px-7 py-3.5 font-semibold text-cream hover:bg-clay-dark">
-          Browse all packages
+          {t('detail.browseAll')}
         </Link>
       </section>
     );
@@ -43,7 +47,7 @@ export default function PackageDetail() {
         <div className="relative mx-auto w-full max-w-6xl px-5 pb-14 pt-40 sm:px-8">
           <div className="flex items-center justify-between gap-4">
             <Link to="/packages" className="text-sm font-semibold text-cream/85 underline decoration-clay decoration-2 underline-offset-4 hover:text-cream">
-              ← All packages
+              {t('detail.allPackages')}
             </Link>
             <WishlistButton slug={pkg.slug} title={pkg.title} />
           </div>
@@ -55,12 +59,12 @@ export default function PackageDetail() {
             <TagChips tags={pkg.tags} dark />
           </div>
           <ul className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 text-cream/85">
-            <li><span className="font-display text-xl text-cream">{pkg.durationDays} days</span></li>
+            <li><span className="font-display text-xl text-cream">{t('pkg.days', { n: pkg.durationDays })}</span></li>
             <li>
               <RatingLine pkg={pkg} className="text-cream" />
             </li>
             <li>{pkg.groupSize}</li>
-            <li>Best season: {dest?.bestSeason}</li>
+            <li>{t('detail.bestSeason')}: {dest?.bestSeason}</li>
           </ul>
         </div>
       </section>
@@ -68,17 +72,13 @@ export default function PackageDetail() {
       <section className="mx-auto grid max-w-6xl gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.6fr_1fr]">
         {/* Main column */}
         <div>
-          <h2 className="font-display text-3xl font-medium">The journey</h2>
+          <h2 className="font-display text-3xl font-medium">{t('detail.theJourney')}</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink/80">{pkg.summary}</p>
           {dest && <p className="mt-4 leading-relaxed text-ink/70">{dest.blurb}</p>}
 
           {/* Departure dates */}
-          <h2 className="mt-14 font-display text-3xl font-medium">Group departures</h2>
-          <p className="mt-3 leading-relaxed text-ink/70">
-            Our small groups leave on Saturdays. Pick a departure and it will
-            be waiting for you in the booking — or choose your own date there
-            for a private trip.
-          </p>
+          <h2 className="mt-14 font-display text-3xl font-medium">{t('detail.groupDepartures')}</h2>
+          <p className="mt-3 leading-relaxed text-ink/70">{t('detail.departuresText')}</p>
           <div className="mt-6 flex flex-wrap gap-3" role="group" aria-label="Upcoming group departure dates">
             {departures.map((iso) => (
               <button
@@ -98,15 +98,15 @@ export default function PackageDetail() {
           </div>
           {chosenDate && (
             <p className="mt-4 text-sm text-ink/70" aria-live="polite">
-              Departing <strong className="text-ink">{formatDateLong(chosenDate)}</strong> —{' '}
+              {t('detail.departing')} <strong className="text-ink">{formatDateLong(chosenDate)}</strong> —{' '}
               <Link to={bookHref} className="font-semibold text-pine underline decoration-clay decoration-2 underline-offset-4 hover:text-clay">
-                continue to booking
+                {t('detail.continueBooking')}
               </Link>
               .
             </p>
           )}
 
-          <h2 className="mt-14 font-display text-3xl font-medium">Day by day</h2>
+          <h2 className="mt-14 font-display text-3xl font-medium">{t('detail.dayByDay')}</h2>
           <ol className="mt-8 space-y-0">
             {pkg.itinerary.map((d, i) => (
               <li key={d.day} className="relative flex gap-6 pb-10 last:pb-0">
@@ -114,7 +114,7 @@ export default function PackageDetail() {
                   <span aria-hidden="true" className="absolute left-[27px] top-14 h-[calc(100%-3.5rem)] w-px bg-ink/15" />
                 )}
                 <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-full bg-pine text-cream">
-                  <span className="text-[10px] font-semibold uppercase tracking-widest text-cream/70">Day</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-widest text-cream/70">{t('detail.day')}</span>
                   <span className="font-display text-xl font-semibold leading-none">{d.day}</span>
                 </span>
                 <div className="pt-1">
@@ -127,7 +127,7 @@ export default function PackageDetail() {
 
           <div className="mt-16 grid gap-10 sm:grid-cols-2">
             <div className="rounded-[1.75rem] bg-sand/70 p-7">
-              <h3 className="font-display text-2xl font-medium">Included</h3>
+              <h3 className="font-display text-2xl font-medium">{t('detail.included')}</h3>
               <ul className="mt-4 space-y-2.5 text-ink/80">
                 {pkg.inclusions.map((x) => (
                   <li key={x} className="flex gap-2.5">
@@ -138,7 +138,7 @@ export default function PackageDetail() {
               </ul>
             </div>
             <div className="rounded-[1.75rem] border border-ink/10 p-7">
-              <h3 className="font-display text-2xl font-medium">Not included</h3>
+              <h3 className="font-display text-2xl font-medium">{t('detail.notIncluded')}</h3>
               <ul className="mt-4 space-y-2.5 text-ink/70">
                 {pkg.exclusions.map((x) => (
                   <li key={x} className="flex gap-2.5">
@@ -153,11 +153,11 @@ export default function PackageDetail() {
           {/* Reviews */}
           <div className="mt-16">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 className="font-display text-3xl font-medium">Traveller reviews</h2>
+              <h2 className="font-display text-3xl font-medium">{t('detail.reviewsTitle')}</h2>
               <p className="flex items-center gap-2.5 text-ink/75">
                 <Stars value={average} className="h-5 w-5" />
                 <span>
-                  <strong className="font-display text-xl text-ink">{average.toFixed(1)}</strong> from {count} review{count === 1 ? '' : 's'}
+                  <strong className="font-display text-xl text-ink">{average.toFixed(1)}</strong> {t('detail.fromReviews', { n: count })}
                 </span>
               </p>
             </div>
@@ -180,37 +180,34 @@ export default function PackageDetail() {
         {/* Price / booking card */}
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <div className="rounded-[2rem] bg-ink p-8 text-cream">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cream/60">Price per person</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cream/60">{t('detail.pricePerPerson')}</p>
             <p className="mt-2 font-display text-5xl font-semibold">{money(pkg.price)}</p>
             <p className="mt-1 text-sm text-cream/65">
-              Taxes included · twin sharing
+              {t('detail.taxesTwin')}
               {currency === 'USD' && (
                 <span className="block">USD at a demo rate (₹{USD_RATE} = $1); final billing in INR.</span>
               )}
             </p>
             <ul className="mt-7 space-y-3 border-t border-cream/15 pt-7 text-cream/85">
-              <li className="flex justify-between"><span>Duration</span><span className="font-semibold text-cream">{pkg.durationDays} days</span></li>
-              <li className="flex justify-between"><span>Group size</span><span className="font-semibold text-cream">{pkg.groupSize}</span></li>
-              <li className="flex justify-between"><span>Best season</span><span className="font-semibold text-cream">{dest?.bestSeason}</span></li>
-              <li className="flex justify-between"><span>Next departure</span><span className="font-semibold text-cream">{formatDateLong(departures[0])}</span></li>
-              <li className="flex justify-between"><span>Date changes</span><span className="font-semibold text-cream">Free up to 21 days prior</span></li>
+              <li className="flex justify-between"><span>{t('detail.duration')}</span><span className="font-semibold text-cream">{t('pkg.days', { n: pkg.durationDays })}</span></li>
+              <li className="flex justify-between"><span>{t('detail.groupSize')}</span><span className="font-semibold text-cream">{pkg.groupSize}</span></li>
+              <li className="flex justify-between"><span>{t('detail.bestSeason')}</span><span className="font-semibold text-cream">{dest?.bestSeason}</span></li>
+              <li className="flex justify-between"><span>{t('detail.nextDeparture')}</span><span className="font-semibold text-cream">{formatDateLong(departures[0])}</span></li>
+              <li className="flex justify-between"><span>{t('detail.dateChanges')}</span><span className="font-semibold text-cream">{t('detail.freePrior')}</span></li>
             </ul>
             <Link
               to={bookHref}
               className="mt-8 block rounded-full bg-clay px-6 py-4 text-center font-semibold text-cream transition-colors hover:bg-clay-dark"
             >
-              {chosenDate ? `Book the ${formatDateLong(chosenDate)} departure` : 'Book this trip'}
+              {chosenDate ? t('detail.bookDeparture', { date: formatDateLong(chosenDate) }) : t('pkg.bookThisTrip')}
             </Link>
             <Link
               to={`/enquiry?package=${pkg.slug}`}
               className="mt-3 block rounded-full border border-cream/35 px-6 py-3.5 text-center font-semibold text-cream transition-colors hover:bg-cream hover:text-ink"
             >
-              Ask a question first
+              {t('detail.askFirst')}
             </Link>
-            <p className="mt-4 text-center text-sm text-cream/60">
-              No payment now — we confirm availability, then a small advance
-              holds your seats.
-            </p>
+            <p className="mt-4 text-center text-sm text-cream/60">{t('detail.noPaymentNow')}</p>
           </div>
           <p className="mt-6 px-2 text-sm leading-relaxed text-ink/60">
             Travelling as a family or a private group? This route can run as a

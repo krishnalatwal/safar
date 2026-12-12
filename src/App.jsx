@@ -10,6 +10,13 @@ import PackageDetail from './pages/PackageDetail.jsx';
 import Enquiry from './pages/Enquiry.jsx';
 import Booking from './pages/Booking.jsx';
 import Saved from './pages/Saved.jsx';
+import Stories from './pages/Stories.jsx';
+import StoryDetail from './pages/StoryDetail.jsx';
+import Admin from './pages/Admin.jsx';
+import About from './pages/About.jsx';
+import Faq from './pages/Faq.jsx';
+import Gallery from './pages/Gallery.jsx';
+import WhatsAppButton from './components/WhatsAppButton.jsx';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -32,10 +39,17 @@ export default function App() {
             <Route path="/book/:slug" element={<Booking />} />
             <Route path="/saved" element={<Saved />} />
             <Route path="/enquiry" element={<Enquiry />} />
+            <Route path="/stories" element={<Stories />} />
+            <Route path="/stories/:slug" element={<StoryDetail />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/faq" element={<Faq />} />
+            <Route path="/gallery" element={<Gallery />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>
         <Footer />
+        <WhatsAppButton />
       </div>
     </StoreProvider>
   );

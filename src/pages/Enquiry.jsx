@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { packages, packageBySlug, formatINR } from '../data/travel.js';
+import { formatINR } from '../data/travel.js';
 import { useStore } from '../lib/store.jsx';
+import { saveEnquiry } from '../lib/supabase.js';
+import { usePageMeta } from '../lib/seo.js';
 
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/krishnalatwal.official@gmail.com';
 
@@ -11,12 +13,16 @@ const labelClass = 'mb-2 block text-sm font-semibold text-ink/80';
 const errorClass = 'mt-1.5 text-sm font-medium text-clay-dark';
 
 export default function Enquiry() {
-  const { money } = useStore();
+  usePageMeta(
+    'Plan my trip — Safar Travel Co.',
+    'Tell us where your heart is pointing. A proper plan within one working day — no payment, no obligation.'
+  );
+  const { money, packages, findPackage, t } = useStore();
   const [params] = useSearchParams();
   const preselected = params.get('package') || '';
 
   const [form, setForm] = useState({
-    packageSlug: packageBySlug(preselected) ? preselected : '',
+    packageSlug: findPackage(preselected) ? preselected : '',
     date: '',
     travellers: '2',
     name: '',
@@ -27,7 +33,7 @@ export default function Enquiry() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
 
-  const chosen = useMemo(() => packageBySlug(form.packageSlug), [form.packageSlug]);
+  const chosen = useMemo(() => findPackage(form.packageSlug), [form.packageSlug, packages]);
   const today = useMemo(() => new Date().toISOString().split('T')[0], []);
 
   const set = (field) => (e) => {
@@ -71,17 +77,29 @@ export default function Enquiry() {
       ...(chosen ? { 'Listed price per person': formatINR(chosen.price) } : {}),
     };
 
-    try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error(`FormSubmit responded ${res.status}`);
-      setStatus('sent');
-    } catch {
-      setStatus('failed');
-    }
+    // Email copy via FormSubmit + (when Supabase is connected) a DB row.
+    // Success if either channel works; without Supabase this is exactly
+    // the Phase 2 behaviour.
+    const emailPromise = fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+    }).then((res) => res.ok);
+    const dbPromise = saveEnquiry({
+      package_slug: form.packageSlug,
+      package_title: packageName,
+      preferred_date: form.date || null,
+      travellers: Number(form.travellers) || null,
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim(),
+      message: form.message.trim() || null,
+    });
+    const [emailOk, dbOk] = await Promise.all([
+      emailPromise.catch(() => false),
+      dbPromise.catch(() => false),
+    ]);
+    setStatus(emailOk || dbOk ? 'sent' : 'failed');
   }
 
   if (status === 'sent') {
@@ -116,29 +134,26 @@ export default function Enquiry() {
     <>
       <section className="bg-ink pb-16 pt-36 text-cream sm:pt-44">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sand">Plan my trip</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sand">{t('enq.eyebrow')}</p>
           <h1 className="mt-4 max-w-2xl font-display text-5xl font-medium leading-tight sm:text-6xl">
-            Tell us where your heart is pointing
+            {t('enq.title')}
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/80">
-            Two minutes now, a proper plan within one working day. No payment,
-            no obligation — just a conversation about your trip.
-          </p>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/80">{t('enq.intro')}</p>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.6fr_1fr]">
         <form onSubmit={onSubmit} noValidate className="space-y-7">
           <div>
-            <label htmlFor="package" className={labelClass}>Which journey?</label>
+            <label htmlFor="package" className={labelClass}>{t('enq.whichJourney')}</label>
             <select id="package" value={form.packageSlug} onChange={set('packageSlug')} className={inputClass}>
-              <option value="">Choose a package…</option>
+              <option value="">{t('enq.choosePackage')}</option>
               {packages.map((p) => (
                 <option key={p.slug} value={p.slug}>
-                  {p.title} — {p.durationDays} days, {money(p.price)}/person
+                  {p.title} — {t('pkg.days', { n: p.durationDays })}, {money(p.price)}{t('pkg.perPerson')}
                 </option>
               ))}
-              <option value="custom">Custom trip — build me something</option>
+              <option value="custom">{t('enq.customOption')}</option>
             </select>
             {errors.packageSlug && <p className={errorClass}>{errors.packageSlug}</p>}
             {chosen && (
@@ -151,12 +166,12 @@ export default function Enquiry() {
 
           <div className="grid gap-7 sm:grid-cols-2">
             <div>
-              <label htmlFor="date" className={labelClass}>Preferred start date</label>
+              <label htmlFor="date" className={labelClass}>{t('enq.startDate')}</label>
               <input id="date" type="date" min={today} value={form.date} onChange={set('date')} className={inputClass} />
               {errors.date && <p className={errorClass}>{errors.date}</p>}
             </div>
             <div>
-              <label htmlFor="travellers" className={labelClass}>Number of travellers</label>
+              <label htmlFor="travellers" className={labelClass}>{t('enq.numTravellers')}</label>
               <input
                 id="travellers"
                 type="number"
@@ -172,26 +187,26 @@ export default function Enquiry() {
 
           <div className="grid gap-7 sm:grid-cols-2">
             <div>
-              <label htmlFor="name" className={labelClass}>Your name</label>
+              <label htmlFor="name" className={labelClass}>{t('enq.yourName')}</label>
               <input id="name" type="text" autoComplete="name" placeholder="e.g. Meera Kapoor" value={form.name} onChange={set('name')} className={inputClass} />
               {errors.name && <p className={errorClass}>{errors.name}</p>}
             </div>
             <div>
-              <label htmlFor="phone" className={labelClass}>Phone / WhatsApp</label>
+              <label htmlFor="phone" className={labelClass}>{t('enq.phone')}</label>
               <input id="phone" type="tel" autoComplete="tel" placeholder="+91 …" value={form.phone} onChange={set('phone')} className={inputClass} />
               {errors.phone && <p className={errorClass}>{errors.phone}</p>}
             </div>
           </div>
 
           <div>
-            <label htmlFor="email" className={labelClass}>Email</label>
+            <label htmlFor="email" className={labelClass}>{t('enq.email')}</label>
             <input id="email" type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={set('email')} className={inputClass} />
             {errors.email && <p className={errorClass}>{errors.email}</p>}
           </div>
 
           <div>
             <label htmlFor="message" className={labelClass}>
-              Anything we should know? <span className="font-normal text-ink/50">(optional)</span>
+              {t('enq.anything')} <span className="font-normal text-ink/50">{t('book.optional')}</span>
             </label>
             <textarea
               id="message"
@@ -222,7 +237,7 @@ export default function Enquiry() {
             disabled={status === 'sending'}
             className="w-full rounded-full bg-clay px-8 py-4 text-lg font-semibold text-cream transition-colors hover:bg-clay-dark disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
-            {status === 'sending' ? 'Sending your enquiry…' : 'Send enquiry'}
+            {status === 'sending' ? t('enq.sending') : t('enq.send')}
           </button>
           <p className="text-sm text-ink/55">
             We reply within one working day. Your details are only used to plan
@@ -232,7 +247,7 @@ export default function Enquiry() {
 
         <aside className="space-y-8 lg:pt-2">
           <div className="rounded-[2rem] bg-sand/70 p-8">
-            <h2 className="font-display text-2xl font-medium">Prefer to talk?</h2>
+            <h2 className="font-display text-2xl font-medium">{t('enq.preferTalk')}</h2>
             <ul className="mt-4 space-y-3 text-ink/80">
               <li>
                 <a className="font-semibold text-pine hover:text-clay" href="tel:+919876543210">+91 98765 43210</a>
@@ -249,7 +264,7 @@ export default function Enquiry() {
             </ul>
           </div>
           <div className="px-2">
-            <h2 className="font-display text-2xl font-medium">What happens next</h2>
+            <h2 className="font-display text-2xl font-medium">{t('enq.whatNext')}</h2>
             <ol className="mt-4 space-y-4 text-ink/75">
               <li><strong className="text-ink">1. We check availability</strong> for your dates and group size.</li>
               <li><strong className="text-ink">2. You get a final plan</strong> — exact price, stays and day-wise flow, no fine print.</li>

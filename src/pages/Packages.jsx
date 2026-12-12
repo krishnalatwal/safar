@@ -1,31 +1,31 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  packages,
   destinationBySlug,
   TRIP_TYPES,
   tripTypeLabel,
 } from '../data/travel.js';
 import { useStore } from '../lib/store.jsx';
 import { RatingLine, TagChips, WishlistButton } from '../components/ui.jsx';
+import { usePageMeta } from '../lib/seo.js';
 
 const regions = [
-  { key: 'all', label: 'All trips' },
-  { key: 'india', label: 'India' },
-  { key: 'international', label: 'International' },
+  { key: 'all', labelKey: 'pkgs.allTrips' },
+  { key: 'india', labelKey: 'pkg.india' },
+  { key: 'international', labelKey: 'pkg.international' },
 ];
 
 const durations = [
-  { key: 'any', label: 'Any length', test: () => true },
-  { key: 'short', label: 'Up to 5 days', test: (p) => p.durationDays <= 5 },
-  { key: 'long', label: '6–7 days', test: (p) => p.durationDays >= 6 },
+  { key: 'any', labelKey: 'pkgs.anyLength', test: () => true },
+  { key: 'short', labelKey: 'pkgs.upTo5', test: (p) => p.durationDays <= 5 },
+  { key: 'long', labelKey: 'pkgs.sixSeven', test: (p) => p.durationDays >= 6 },
 ];
 
 const budgets = [
-  { key: 'any', label: () => 'Any budget', test: () => true },
-  { key: 'under20', label: (money) => `Under ${money(20000)}`, test: (p) => p.price < 20000 },
+  { key: 'any', label: (money, t) => t('pkgs.anyBudget'), test: () => true },
+  { key: 'under20', label: (money, t) => t('pkgs.under', { amount: money(20000) }), test: (p) => p.price < 20000 },
   { key: 'mid', label: (money) => `${money(20000)} – ${money(35000)}`, test: (p) => p.price >= 20000 && p.price <= 35000 },
-  { key: 'over35', label: (money) => `${money(35000)}+`, test: (p) => p.price > 35000 },
+  { key: 'over35', label: (money, t) => t('pkgs.over', { amount: money(35000) }), test: (p) => p.price > 35000 },
 ];
 
 function FilterGroup({ label, children }) {
@@ -53,7 +53,11 @@ function Pill({ active, onClick, children }) {
 }
 
 export default function Packages() {
-  const { money } = useStore();
+  usePageMeta(
+    'Packages — Safar Travel Co.',
+    'Ready-made small-group journeys with day-wise itineraries, honest prices and Saturday departures. Search and filter by region, duration, budget and trip type.'
+  );
+  const { money, packages, t } = useStore();
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState('all');
   const [duration, setDuration] = useState('any');
@@ -98,21 +102,17 @@ export default function Packages() {
       }
       return true;
     });
-  }, [query, region, duration, budget, types]);
+  }, [query, region, duration, budget, types, packages]);
 
   return (
     <>
       <section className="bg-ink pb-16 pt-36 text-cream sm:pt-44">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sand">Packages</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sand">{t('pkgs.eyebrow')}</p>
           <h1 className="mt-4 max-w-2xl font-display text-5xl font-medium leading-tight sm:text-6xl">
-            Journeys, planned end to end
+            {t('pkgs.title')}
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/80">
-            Stays, transfers, guides and the experiences that matter — bundled
-            into one honest price. Search, filter, save the ones you love, and
-            book when you are ready.
-          </p>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/80">{t('pkgs.intro')}</p>
         </div>
       </section>
 
@@ -140,34 +140,34 @@ export default function Packages() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by place or trip — try “Kerala”, “honeymoon”, “island”…"
+              placeholder={t('pkgs.searchPlaceholder')}
               className="w-full rounded-full border border-ink/15 bg-cream py-3.5 pl-12 pr-5 text-ink placeholder:text-ink/40 outline-none transition focus:border-pine focus:ring-2 focus:ring-pine/25"
             />
           </div>
 
           <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <FilterGroup label="Region">
+            <FilterGroup label={t('pkgs.region')}>
               {regions.map((r) => (
                 <Pill key={r.key} active={region === r.key} onClick={() => setRegion(r.key)}>
-                  {r.label}
+                  {t(r.labelKey)}
                 </Pill>
               ))}
             </FilterGroup>
-            <FilterGroup label="Duration">
+            <FilterGroup label={t('pkgs.duration')}>
               {durations.map((d) => (
                 <Pill key={d.key} active={duration === d.key} onClick={() => setDuration(d.key)}>
-                  {d.label}
+                  {t(d.labelKey)}
                 </Pill>
               ))}
             </FilterGroup>
-            <FilterGroup label="Budget / person">
+            <FilterGroup label={t('pkgs.budget')}>
               {budgets.map((b) => (
                 <Pill key={b.key} active={budget === b.key} onClick={() => setBudget(b.key)}>
-                  {b.label(money)}
+                  {b.label(money, t)}
                 </Pill>
               ))}
             </FilterGroup>
-            <FilterGroup label="Trip type">
+            <FilterGroup label={t('pkgs.tripType')}>
               {TRIP_TYPES.map((t) => (
                 <Pill key={t.key} active={types.includes(t.key)} onClick={() => toggleType(t.key)}>
                   {t.label}
@@ -178,8 +178,8 @@ export default function Packages() {
 
           <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-5">
             <p className="text-sm text-ink/65" aria-live="polite">
-              Showing <strong className="text-ink">{shown.length}</strong> of {packages.length} journeys
-              {hasFilters ? ' matching your filters' : ''}
+              {t('pkgs.showing', { shown: shown.length, total: packages.length })}
+              {hasFilters ? t('pkgs.matchingFilters') : ''}
             </p>
             {hasFilters && (
               <button
@@ -187,7 +187,7 @@ export default function Packages() {
                 onClick={clearFilters}
                 className="text-sm font-semibold text-pine underline decoration-clay decoration-2 underline-offset-4 hover:text-clay"
               >
-                Clear all filters
+                {t('pkgs.clearAll')}
               </button>
             )}
           </div>
@@ -197,24 +197,21 @@ export default function Packages() {
         {shown.length === 0 ? (
           <div className="mx-auto mt-16 max-w-xl text-center">
             <p className="font-display text-5xl italic text-clay/50" aria-hidden="true">?</p>
-            <h2 className="mt-4 font-display text-3xl font-medium">No journey matches that — yet</h2>
-            <p className="mt-3 leading-relaxed text-ink/70">
-              Try loosening a filter or two. Or tell us what you are dreaming
-              of and we will build the route around you.
-            </p>
+            <h2 className="mt-4 font-display text-3xl font-medium">{t('pkgs.noneTitle')}</h2>
+            <p className="mt-3 leading-relaxed text-ink/70">{t('pkgs.noneText')}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <button
                 type="button"
                 onClick={clearFilters}
                 className="rounded-full bg-clay px-7 py-3.5 font-semibold text-cream transition-colors hover:bg-clay-dark"
               >
-                Clear filters
+                {t('pkgs.clearFilters')}
               </button>
               <Link
                 to="/enquiry"
                 className="rounded-full border-2 border-pine px-7 py-3.5 font-semibold text-pine transition-colors hover:bg-pine hover:text-cream"
               >
-                Plan a custom trip
+                {t('pkgs.customTrip')}
               </Link>
             </div>
           </div>
@@ -237,13 +234,13 @@ export default function Packages() {
                       />
                     </Link>
                     <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-cream/90 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-ink">
-                      {dest?.type === 'india' ? 'India' : 'International'}
+                      {dest?.type === 'india' ? t('pkg.india') : t('pkg.international')}
                     </span>
                     <WishlistButton slug={p.slug} title={p.title} className="absolute right-4 top-4" />
                   </div>
                   <div className={`flex flex-col p-7 sm:p-9 md:col-span-7 ${i % 2 ? 'md:order-1' : ''}`}>
                     <p className="text-xs font-semibold uppercase tracking-widest text-clay">
-                      {dest?.name} · {p.durationDays} days · {p.groupSize}
+                      {dest?.name} · {t('pkg.days', { n: p.durationDays })} · {p.groupSize}
                     </p>
                     <h2 className="mt-2 font-display text-3xl font-medium leading-tight sm:text-4xl">
                       <Link to={`/packages/${p.slug}`} className="hover:text-pine">
@@ -256,27 +253,27 @@ export default function Packages() {
                     </div>
                     <p className="mt-4 max-w-xl leading-relaxed text-ink/75">{p.summary}</p>
                     <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/70">
-                      <li>Best season: {dest?.bestSeason}</li>
-                      <li>Free date changes up to 21 days prior</li>
+                      <li>{t('dest.bestSeason')}: {dest?.bestSeason}</li>
+                      <li>{t('pkgs.freeChanges')}</li>
                     </ul>
                     <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-8">
                       <p className="text-ink/70">
-                        from{' '}
+                        {t('pkg.from')}{' '}
                         <span className="font-display text-3xl font-semibold text-pine">{money(p.price)}</span>
-                        <span className="text-sm"> / person, taxes included</span>
+                        <span className="text-sm"> {t('pkg.perPersonTaxes')}</span>
                       </p>
                       <div className="flex flex-wrap gap-3">
                         <Link
                           to={`/packages/${p.slug}`}
                           className="rounded-full border-2 border-pine px-6 py-3 font-semibold text-pine transition-colors hover:bg-pine hover:text-cream"
                         >
-                          View itinerary
+                          {t('pkg.viewItinerary')}
                         </Link>
                         <Link
                           to={`/book/${p.slug}`}
                           className="rounded-full bg-clay px-6 py-3 font-semibold text-cream transition-colors hover:bg-clay-dark"
                         >
-                          Book this trip
+                          {t('pkg.bookThisTrip')}
                         </Link>
                       </div>
                     </div>
@@ -288,9 +285,9 @@ export default function Packages() {
         )}
 
         <p className="mt-14 text-center text-ink/70">
-          Want something off-menu — honeymoon, family reunion, a route of your own?{' '}
+          {t('pkgs.offMenu')}{' '}
           <Link to="/enquiry" className="font-semibold text-pine underline decoration-clay decoration-2 underline-offset-4 hover:text-clay">
-            Tell us and we will build it.
+            {t('pkgs.offMenuLink')}
           </Link>
         </p>
       </section>

@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
-  packageBySlug,
   destinationBySlug,
   groupCap,
   upcomingDepartures,
@@ -12,6 +11,8 @@ import {
 } from '../data/travel.js';
 import { useStore } from '../lib/store.jsx';
 import { RatingLine, TagChips } from '../components/ui.jsx';
+import { saveBooking } from '../lib/supabase.js';
+import { usePageMeta } from '../lib/seo.js';
 
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/krishnalatwal.official@gmail.com';
 
@@ -20,7 +21,7 @@ const inputClass =
 const labelClass = 'mb-2 block text-sm font-semibold text-ink/80';
 const errorClass = 'mt-1.5 text-sm font-medium text-clay-dark';
 
-const STEPS = ['Your trip', 'Your details', 'Review & confirm'];
+const STEP_KEYS = ['book.step1', 'book.step2', 'book.step3'];
 
 function makeBookingRef() {
   const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no ambiguous 0/O/1/I/L
@@ -30,9 +31,11 @@ function makeBookingRef() {
 }
 
 function Progress({ step }) {
+  const { t } = useStore();
   return (
     <ol className="flex items-center gap-2 sm:gap-3" aria-label="Booking progress">
-      {STEPS.map((label, i) => {
+      {STEP_KEYS.map((labelKey, i) => {
+        const label = t(labelKey);
         const n = i + 1;
         const state = n < step ? 'done' : n === step ? 'current' : 'todo';
         return (
@@ -55,7 +58,7 @@ function Progress({ step }) {
             >
               {label}
             </span>
-            {n < STEPS.length && <span aria-hidden="true" className={`h-px flex-1 ${state === 'done' ? 'bg-pine' : 'bg-ink/15'}`} />}
+            {n < STEP_KEYS.length && <span aria-hidden="true" className={`h-px flex-1 ${state === 'done' ? 'bg-pine' : 'bg-ink/15'}`} />}
           </li>
         );
       })}
@@ -64,10 +67,11 @@ function Progress({ step }) {
 }
 
 export default function Booking() {
+  usePageMeta('Book your trip — Safar Travel Co.', 'Three short steps and your seats are requested. No payment now — we confirm availability first.');
   const { slug } = useParams();
   const [params] = useSearchParams();
-  const pkg = packageBySlug(slug);
-  const { money, currency } = useStore();
+  const { money, currency, findPackage, t } = useStore();
+  const pkg = findPackage(slug);
 
   const departures = useMemo(() => upcomingDepartures(4), []);
   const today = useMemo(() => toISODate(new Date()), []);
@@ -91,7 +95,7 @@ export default function Booking() {
         <h1 className="font-display text-4xl font-medium">That journey has wandered off</h1>
         <p className="mt-4 text-ink/70">The package you are trying to book does not exist (yet).</p>
         <Link to="/packages" className="mt-8 inline-block rounded-full bg-clay px-7 py-3.5 font-semibold text-cream hover:bg-clay-dark">
-          Browse all packages
+          {t('detail.browseAll')}
         </Link>
       </section>
     );
@@ -147,16 +151,33 @@ export default function Booking() {
       Notes: details.notes.trim() || '(no notes)',
     };
 
-    try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error(`FormSubmit responded ${res.status}`);
-    } catch {
-      setSendFailed(true);
-    }
+    // Email copy via FormSubmit + (when Supabase is connected) a DB row.
+    // The hiccup panel shows only if BOTH channels fail; without Supabase
+    // this is exactly the Phase 2 behaviour.
+    const emailPromise = fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+    }).then((res) => res.ok);
+    const dbPromise = saveBooking({
+      reference: ref,
+      package_slug: pkg.slug,
+      package_title: pkg.title,
+      destination: dest?.name || null,
+      departure_date: date || null,
+      travellers,
+      price_per_person: pkg.price,
+      total,
+      name: details.name.trim(),
+      phone: details.phone.trim(),
+      email: details.email.trim(),
+      notes: details.notes.trim() || null,
+    });
+    const [emailOk, dbOk] = await Promise.all([
+      emailPromise.catch(() => false),
+      dbPromise.catch(() => false),
+    ]);
+    if (!emailOk && !dbOk) setSendFailed(true);
     setStatus('confirmed');
     window.scrollTo(0, 0);
   }
@@ -244,14 +265,11 @@ export default function Booking() {
     <>
       <section className="bg-ink pb-14 pt-36 text-cream sm:pt-44">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sand">Book your trip</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sand">{t('book.eyebrow')}</p>
           <h1 className="mt-4 max-w-2xl font-display text-5xl font-medium leading-tight sm:text-6xl">
             {pkg.title}
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/80">
-            Three short steps and your seats are requested. No payment now —
-            we confirm availability first.
-          </p>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/80">{t('book.intro')}</p>
         </div>
       </section>
 
@@ -262,9 +280,9 @@ export default function Booking() {
           {/* Step 1 — trip */}
           {step === 1 && (
             <div className="mt-10">
-              <h2 className="font-display text-3xl font-medium">When are we going?</h2>
+              <h2 className="font-display text-3xl font-medium">{t('book.whenTitle')}</h2>
 
-              <p className="mt-8 text-sm font-semibold text-ink/80">Group departures (Saturdays)</p>
+              <p className="mt-8 text-sm font-semibold text-ink/80">{t('book.groupDepartures')}</p>
               <div className="mt-3 flex flex-wrap gap-3" role="group" aria-label="Group departure dates">
                 {departures.map((iso) => (
                   <button
@@ -286,7 +304,7 @@ export default function Booking() {
 
               <div className="mt-7 max-w-xs">
                 <label htmlFor="custom-date" className={labelClass}>
-                  …or pick your own date <span className="font-normal text-ink/50">(private trip)</span>
+                  {t('book.ownDate')} <span className="font-normal text-ink/50">{t('book.privateTrip')}</span>
                 </label>
                 <input
                   id="custom-date"
@@ -310,7 +328,7 @@ export default function Booking() {
 
               <div className="mt-10">
                 <p className="text-sm font-semibold text-ink/80" id="travellers-label">
-                  How many travellers?
+                  {t('book.howMany')}
                 </p>
                 <div className="mt-3 flex items-center gap-5" role="group" aria-labelledby="travellers-label">
                   <button
@@ -356,10 +374,10 @@ export default function Booking() {
                   onClick={() => validateStep1() && setStep(2)}
                   className="rounded-full bg-clay px-8 py-4 text-lg font-semibold text-cream transition-colors hover:bg-clay-dark"
                 >
-                  Continue
+                  {t('book.continue')}
                 </button>
                 <Link to={`/packages/${pkg.slug}`} className="font-semibold text-pine underline decoration-clay decoration-2 underline-offset-4 hover:text-clay">
-                  Back to the itinerary
+                  {t('book.backItinerary')}
                 </Link>
               </div>
             </div>
@@ -375,34 +393,31 @@ export default function Booking() {
                 if (validateStep2()) setStep(3);
               }}
             >
-              <h2 className="font-display text-3xl font-medium">Who is travelling?</h2>
-              <p className="mt-3 leading-relaxed text-ink/70">
-                Just the lead traveller for now — we will collect everyone’s
-                details on the confirmation call.
-              </p>
+              <h2 className="font-display text-3xl font-medium">{t('book.whoTitle')}</h2>
+              <p className="mt-3 leading-relaxed text-ink/70">{t('book.whoText')}</p>
 
               <div className="mt-8 grid gap-7 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="name" className={labelClass}>Lead traveller’s name</label>
+                  <label htmlFor="name" className={labelClass}>{t('book.leadName')}</label>
                   <input id="name" type="text" autoComplete="name" placeholder="e.g. Meera Kapoor" value={details.name} onChange={setDetail('name')} className={inputClass} />
                   {errors.name && <p className={errorClass}>{errors.name}</p>}
                 </div>
                 <div>
-                  <label htmlFor="phone" className={labelClass}>Phone / WhatsApp</label>
+                  <label htmlFor="phone" className={labelClass}>{t('book.phone')}</label>
                   <input id="phone" type="tel" autoComplete="tel" placeholder="+91 …" value={details.phone} onChange={setDetail('phone')} className={inputClass} />
                   {errors.phone && <p className={errorClass}>{errors.phone}</p>}
                 </div>
               </div>
 
               <div className="mt-7">
-                <label htmlFor="email" className={labelClass}>Email</label>
+                <label htmlFor="email" className={labelClass}>{t('book.email')}</label>
                 <input id="email" type="email" autoComplete="email" placeholder="you@example.com" value={details.email} onChange={setDetail('email')} className={inputClass} />
                 {errors.email && <p className={errorClass}>{errors.email}</p>}
               </div>
 
               <div className="mt-7">
                 <label htmlFor="notes" className={labelClass}>
-                  Anything we should know? <span className="font-normal text-ink/50">(optional)</span>
+                  {t('book.notes')} <span className="font-normal text-ink/50">{t('book.optional')}</span>
                 </label>
                 <textarea
                   id="notes"
@@ -420,13 +435,13 @@ export default function Booking() {
                   onClick={() => setStep(1)}
                   className="rounded-full border-2 border-pine px-8 py-4 font-semibold text-pine transition-colors hover:bg-pine hover:text-cream"
                 >
-                  Back
+                  {t('book.back')}
                 </button>
                 <button
                   type="submit"
                   className="rounded-full bg-clay px-8 py-4 text-lg font-semibold text-cream transition-colors hover:bg-clay-dark"
                 >
-                  Review booking
+                  {t('book.reviewBooking')}
                 </button>
               </div>
             </form>
@@ -435,7 +450,7 @@ export default function Booking() {
           {/* Step 3 — review */}
           {step === 3 && (
             <div className="mt-10">
-              <h2 className="font-display text-3xl font-medium">One last look</h2>
+              <h2 className="font-display text-3xl font-medium">{t('book.reviewTitle')}</h2>
               <p className="mt-3 leading-relaxed text-ink/70">
                 Check everything below, then confirm. Nothing is charged today —
                 we call to confirm availability before any advance is due.
@@ -510,7 +525,7 @@ export default function Booking() {
                   disabled={status === 'sending'}
                   className="rounded-full border-2 border-pine px-8 py-4 font-semibold text-pine transition-colors hover:bg-pine hover:text-cream disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Back
+                  {t('book.back')}
                 </button>
                 <button
                   type="button"
@@ -518,7 +533,7 @@ export default function Booking() {
                   disabled={status === 'sending'}
                   className="rounded-full bg-clay px-8 py-4 text-lg font-semibold text-cream transition-colors hover:bg-clay-dark disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {status === 'sending' ? 'Confirming your booking…' : 'Confirm booking'}
+                  {status === 'sending' ? t('book.confirming') : t('book.confirm')}
                 </button>
               </div>
               <p className="mt-4 text-sm text-ink/55">
@@ -535,30 +550,30 @@ export default function Booking() {
             <img src={pkg.image} alt={pkg.title} className="aspect-[16/9] w-full object-cover" />
             <div className="p-7">
               <p className="text-xs font-semibold uppercase tracking-widest text-clay">
-                {dest?.name} · {pkg.durationDays} days
+                {dest?.name} · {t('pkg.days', { n: pkg.durationDays })}
               </p>
               <h2 className="mt-2 font-display text-2xl font-medium leading-snug">{pkg.title}</h2>
               <RatingLine pkg={pkg} className="mt-2.5 text-sm text-ink/80" />
               <dl className="mt-6 space-y-2.5 border-t border-ink/10 pt-6 text-ink/80">
                 <div className="flex justify-between gap-4">
-                  <dt className="text-ink/55">Departure</dt>
-                  <dd className="text-right font-semibold">{date ? formatDateLong(date) : 'Pick a date'}</dd>
+                  <dt className="text-ink/55">{t('book.departure')}</dt>
+                  <dd className="text-right font-semibold">{date ? formatDateLong(date) : t('book.pickDate')}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-ink/55">Travellers</dt>
+                  <dt className="text-ink/55">{t('book.travellers')}</dt>
                   <dd className="font-semibold">{travellers}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-ink/55">Per person</dt>
+                  <dt className="text-ink/55">{t('book.perPerson')}</dt>
                   <dd className="font-semibold">{money(pkg.price)}</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 border-t border-ink/10 pt-4">
-                  <dt className="font-semibold">Total</dt>
+                  <dt className="font-semibold">{t('book.total')}</dt>
                   <dd className="font-display text-3xl font-semibold text-pine">{money(total)}</dd>
                 </div>
               </dl>
               <p className="mt-3 text-sm text-ink/55">
-                Taxes included · no payment now
+                {t('book.taxesNoPayment')}
                 {currency === 'USD' && <span className="block">USD at a demo rate (₹{USD_RATE} = $1).</span>}
               </p>
             </div>

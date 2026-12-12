@@ -1,0 +1,518 @@
+/**
+ * UI translations (Phase 4): English / हिन्दी.
+ *
+ * Scope: navigation, buttons, section headings, form labels, footer —
+ * the site's chrome. Package, destination, story and review content
+ * stays in English by design. Keys are flat; {placeholders} are filled
+ * by the t() helper in lib/store.jsx.
+ */
+
+export const strings = {
+  en: {
+    // Header / nav
+    'nav.home': 'Home',
+    'nav.destinations': 'Destinations',
+    'nav.packages': 'Packages',
+    'nav.stories': 'Stories',
+    'nav.about': 'About',
+    'nav.faq': 'FAQ',
+    'nav.gallery': 'Gallery',
+    'nav.savedTrips': 'Saved trips',
+    'nav.planMyTrip': 'Plan my trip',
+    'nav.pricesIn': 'Prices in',
+    'nav.language': 'Language',
+
+    // Footer
+    'footer.blurb':
+      'Small-group journeys across India and beyond — planned by people who have actually been, priced without the fine print.',
+    'footer.explore': 'Explore',
+    'footer.popularNow': 'Popular right now',
+    'footer.talkToUs': 'Talk to us',
+    'footer.hours': 'Mon–Sat, 10 am – 7 pm IST',
+    'footer.newsletterTitle': 'The slow letter',
+    'footer.newsletterText':
+      'One letter a month — new routes, seasonal departures and a story from the road. No spam, ever.',
+    'footer.rights': '© {year} Safar Travel Co. All journeys subject to availability.',
+    'footer.madeIn': 'Made in India, for travellers everywhere.',
+
+    // Newsletter form
+    'newsletter.join': 'Join',
+    'newsletter.joining': 'Joining…',
+    'newsletter.success': 'You are on the list — the next letter leaves with the new moon.',
+    'newsletter.invalid': 'Please enter a valid email address.',
+    'newsletter.failed': 'That did not go through — please try again, or write to',
+    'newsletter.failedEnd': 'and we will add you by hand.',
+
+    // Home
+    'home.heroEyebrow': 'Small-group journeys · India & beyond',
+    'home.heroTitleA': 'India, the ',
+    'home.heroTitleEm': 'slow',
+    'home.heroTitleB': ' way.',
+    'home.heroSub':
+      'Houseboats in Kerala, forts in Rajasthan, passes in the Himalaya — and a few beloved detours to Bali, Dubai and Thailand. Planned by people who have actually been.',
+    'home.explorePackages': 'Explore packages',
+    'home.browseDestinations': 'Browse destinations',
+    'home.statTravellers': 'travellers hosted',
+    'home.statRating': 'average trip rating',
+    'home.statRoutes': 'hand-built routes',
+    'home.whereNext': 'Where to next',
+    'home.featuredDestinations': 'Featured destinations',
+    'home.seeAllDestinations': 'See all 7 destinations',
+    'home.bestSeason': 'Best season',
+    'home.from': 'from',
+    'home.whyEyebrow': 'Why travel with Safar',
+    'home.whyTitleA': 'Trips that feel ',
+    'home.whyTitleEm': 'handmade',
+    'home.whyTitleB': ', because they are.',
+    'home.why1Title': 'Small groups, always',
+    'home.why1Text':
+      'Never more than 16 travellers, usually fewer. You will know everyone’s name by day two — and the guide will know yours.',
+    'home.why2Title': 'Guides who live there',
+    'home.why2Text':
+      'Our trip leaders are from the places you are visiting. The best chai stop, the quiet viewpoint, the festival nobody puts in brochures — they know.',
+    'home.why3Title': 'Honest pricing',
+    'home.why3Text':
+      'The price you see includes taxes, stays, transfers and the experiences listed. No “optional” surprises sprung on you mid-trip.',
+    'home.why4Title': 'Flexible to the end',
+    'home.why4Text':
+      'Free date changes up to 21 days before departure, and a real human on the phone from booking to homecoming.',
+    'home.mostLoved': 'Most loved',
+    'home.popularPackages': 'Popular packages',
+    'home.seeAllPackages': 'See all packages',
+    'home.fromRoad': 'From the road',
+    'home.testimonialsTitle': 'Travellers, in their own words',
+    'home.storiesEyebrow': 'Notes from the road',
+    'home.storiesTitle': 'Travel stories',
+    'home.readAllStories': 'Read all stories',
+    'home.newsletterEyebrow': 'The slow letter',
+    'home.newsletterTitleA': 'One letter a month, ',
+    'home.newsletterTitleEm': 'worth opening',
+    'home.newsletterTitleB': '',
+    'home.newsletterText':
+      'New routes before they sell out, seasonal departure dates, and a story from the road. Written by the team, never by a marketing department.',
+    'home.newsletterNote': 'Join 4,000+ travellers. Unsubscribe anytime with one click — no hard feelings.',
+    'home.ctaTitleA': 'Your next story starts with a ',
+    'home.ctaTitleEm': 'safar',
+    'home.ctaTitleB': '.',
+    'home.ctaText':
+      'Tell us where your heart is pointing and when — we will reply within one working day with dates, prices and a plan.',
+
+    // Shared package UI
+    'pkg.days': '{n} days',
+    'pkg.from': 'from',
+    'pkg.perPerson': '/ person',
+    'pkg.perPersonTaxes': '/ person, taxes included',
+    'pkg.reviews': '({n} reviews)',
+    'pkg.review': '({n} review)',
+    'pkg.viewItinerary': 'View itinerary',
+    'pkg.bookThisTrip': 'Book this trip',
+    'pkg.india': 'India',
+    'pkg.international': 'International',
+
+    // Destinations page
+    'dest.eyebrow': 'Destinations',
+    'dest.title': 'Seven places we know by heart',
+    'dest.intro':
+      'We run a short list on purpose. Every route below is one we have travelled, timed and re-travelled — so the plan you get is the trip we would take ourselves.',
+    'dest.all': 'All destinations',
+    'dest.bestSeason': 'Best season',
+    'dest.tripsFrom': 'Trips from',
+    'dest.viewTrip': 'View the {n}-day trip',
+
+    // Packages page
+    'pkgs.eyebrow': 'Packages',
+    'pkgs.title': 'Journeys, planned end to end',
+    'pkgs.intro':
+      'Stays, transfers, guides and the experiences that matter — bundled into one honest price. Search, filter, save the ones you love, and book when you are ready.',
+    'pkgs.searchPlaceholder': 'Search by place or trip — try “Kerala”, “honeymoon”, “island”…',
+    'pkgs.region': 'Region',
+    'pkgs.allTrips': 'All trips',
+    'pkgs.duration': 'Duration',
+    'pkgs.anyLength': 'Any length',
+    'pkgs.upTo5': 'Up to 5 days',
+    'pkgs.sixSeven': '6–7 days',
+    'pkgs.budget': 'Budget / person',
+    'pkgs.anyBudget': 'Any budget',
+    'pkgs.under': 'Under {amount}',
+    'pkgs.over': '{amount}+',
+    'pkgs.tripType': 'Trip type',
+    'pkgs.showing': 'Showing {shown} of {total} journeys',
+    'pkgs.matchingFilters': ' matching your filters',
+    'pkgs.clearAll': 'Clear all filters',
+    'pkgs.noneTitle': 'No journey matches that — yet',
+    'pkgs.noneText':
+      'Try loosening a filter or two. Or tell us what you are dreaming of and we will build the route around you.',
+    'pkgs.clearFilters': 'Clear filters',
+    'pkgs.customTrip': 'Plan a custom trip',
+    'pkgs.freeChanges': 'Free date changes up to 21 days prior',
+    'pkgs.offMenu': 'Want something off-menu — honeymoon, family reunion, a route of your own?',
+    'pkgs.offMenuLink': 'Tell us and we will build it.',
+
+    // Package detail
+    'detail.allPackages': '← All packages',
+    'detail.theJourney': 'The journey',
+    'detail.groupDepartures': 'Group departures',
+    'detail.departuresText':
+      'Our small groups leave on Saturdays. Pick a departure and it will be waiting for you in the booking — or choose your own date there for a private trip.',
+    'detail.departing': 'Departing',
+    'detail.continueBooking': 'continue to booking',
+    'detail.dayByDay': 'Day by day',
+    'detail.day': 'Day',
+    'detail.included': 'Included',
+    'detail.notIncluded': 'Not included',
+    'detail.reviewsTitle': 'Traveller reviews',
+    'detail.fromReviews': 'from {n} reviews',
+    'detail.pricePerPerson': 'Price per person',
+    'detail.taxesTwin': 'Taxes included · twin sharing',
+    'detail.duration': 'Duration',
+    'detail.groupSize': 'Group size',
+    'detail.bestSeason': 'Best season',
+    'detail.nextDeparture': 'Next departure',
+    'detail.dateChanges': 'Date changes',
+    'detail.freePrior': 'Free up to 21 days prior',
+    'detail.bookDeparture': 'Book the {date} departure',
+    'detail.askFirst': 'Ask a question first',
+    'detail.noPaymentNow':
+      'No payment now — we confirm availability, then a small advance holds your seats.',
+    'detail.notFoundTitle': 'That journey has wandered off',
+    'detail.notFoundText': 'The package you are looking for does not exist (yet).',
+    'detail.browseAll': 'Browse all packages',
+
+    // Booking
+    'book.eyebrow': 'Book your trip',
+    'book.intro':
+      'Three short steps and your seats are requested. No payment now — we confirm availability first.',
+    'book.step1': 'Your trip',
+    'book.step2': 'Your details',
+    'book.step3': 'Review & confirm',
+    'book.whenTitle': 'When are we going?',
+    'book.groupDepartures': 'Group departures (Saturdays)',
+    'book.ownDate': '…or pick your own date',
+    'book.privateTrip': '(private trip)',
+    'book.howMany': 'How many travellers?',
+    'book.continue': 'Continue',
+    'book.backItinerary': 'Back to the itinerary',
+    'book.whoTitle': 'Who is travelling?',
+    'book.whoText':
+      'Just the lead traveller for now — we will collect everyone’s details on the confirmation call.',
+    'book.leadName': 'Lead traveller’s name',
+    'book.phone': 'Phone / WhatsApp',
+    'book.email': 'Email',
+    'book.notes': 'Anything we should know?',
+    'book.optional': '(optional)',
+    'book.back': 'Back',
+    'book.reviewBooking': 'Review booking',
+    'book.reviewTitle': 'One last look',
+    'book.confirm': 'Confirm booking',
+    'book.confirming': 'Confirming your booking…',
+    'book.departure': 'Departure',
+    'book.pickDate': 'Pick a date',
+    'book.travellers': 'Travellers',
+    'book.perPerson': 'Per person',
+    'book.total': 'Total',
+    'book.taxesNoPayment': 'Taxes included · no payment now',
+
+    // Enquiry
+    'enq.eyebrow': 'Plan my trip',
+    'enq.title': 'Tell us where your heart is pointing',
+    'enq.intro':
+      'Two minutes now, a proper plan within one working day. No payment, no obligation — just a conversation about your trip.',
+    'enq.whichJourney': 'Which journey?',
+    'enq.choosePackage': 'Choose a package…',
+    'enq.customOption': 'Custom trip — build me something',
+    'enq.startDate': 'Preferred start date',
+    'enq.numTravellers': 'Number of travellers',
+    'enq.yourName': 'Your name',
+    'enq.phone': 'Phone / WhatsApp',
+    'enq.email': 'Email',
+    'enq.anything': 'Anything we should know?',
+    'enq.send': 'Send enquiry',
+    'enq.sending': 'Sending your enquiry…',
+    'enq.preferTalk': 'Prefer to talk?',
+    'enq.whatNext': 'What happens next',
+
+    // Saved
+    'saved.eyebrow': 'Saved trips',
+    'saved.title': 'Journeys you are dreaming about',
+    'saved.emptyTitle': 'Nothing saved yet',
+    'saved.browse': 'Browse packages',
+
+    // Stories
+    'stories.eyebrow': 'Travel stories',
+    'stories.title': 'Notes from the road',
+    'stories.intro':
+      'Guides, packing lists and hard-won route wisdom from the people who lead our trips — written between departures, usually with chai.',
+    'stories.all': 'All stories',
+    'stories.readStory': 'Read the story',
+    'stories.minRead': '{n} min read',
+    'stories.by': 'By',
+    'stories.allStories': '← All stories',
+    'stories.keepReading': 'Keep reading',
+    'stories.moreFromRoad': 'More from the road',
+
+    // About / FAQ / Gallery headings
+    'about.eyebrow': 'About Safar',
+    'about.title': 'A small company with a long memory for roads',
+    'faq.eyebrow': 'Questions',
+    'faq.title': 'Everything travellers ask us',
+    'gallery.eyebrow': 'Gallery',
+    'gallery.title': 'Postcards from our routes',
+    'gallery.intro':
+      'Every photograph below is a place our groups actually stand — no stock-photo promises. Tap any frame to see it full-screen.',
+    'gallery.all': 'All photos',
+  },
+
+  hi: {
+    // Header / nav
+    'nav.home': 'होम',
+    'nav.destinations': 'गंतव्य',
+    'nav.packages': 'पैकेज',
+    'nav.stories': 'कहानियाँ',
+    'nav.about': 'हमारे बारे में',
+    'nav.faq': 'सवाल-जवाब',
+    'nav.gallery': 'गैलरी',
+    'nav.savedTrips': 'सहेजी गई यात्राएँ',
+    'nav.planMyTrip': 'मेरी यात्रा तय करें',
+    'nav.pricesIn': 'कीमतें',
+    'nav.language': 'भाषा',
+
+    // Footer
+    'footer.blurb':
+      'भारत और उससे आगे की छोटी-समूह यात्राएँ — उन लोगों द्वारा तय की गईं जो खुद वहाँ गए हैं, बिना किसी छिपी शर्त के दामों के साथ।',
+    'footer.explore': 'देखें',
+    'footer.popularNow': 'अभी लोकप्रिय',
+    'footer.talkToUs': 'हमसे बात करें',
+    'footer.hours': 'सोम–शनि, सुबह 10 – शाम 7 (IST)',
+    'footer.newsletterTitle': 'धीमा पत्र',
+    'footer.newsletterText':
+      'महीने में एक पत्र — नए रास्ते, मौसम की यात्राएँ और सड़क से एक कहानी। कोई स्पैम नहीं, कभी नहीं।',
+    'footer.rights': '© {year} सफ़र ट्रैवल कंपनी। सभी यात्राएँ उपलब्धता पर निर्भर हैं।',
+    'footer.madeIn': 'भारत में बना, हर जगह के यात्रियों के लिए।',
+
+    // Newsletter form
+    'newsletter.join': 'जुड़ें',
+    'newsletter.joining': 'जुड़ रहे हैं…',
+    'newsletter.success': 'आप सूची में हैं — अगला पत्र नए चाँद के साथ आएगा।',
+    'newsletter.invalid': 'कृपया सही ईमेल पता लिखें।',
+    'newsletter.failed': 'यह नहीं भेजा जा सका — फिर कोशिश करें, या लिखें',
+    'newsletter.failedEnd': 'पर, हम आपको खुद जोड़ देंगे।',
+
+    // Home
+    'home.heroEyebrow': 'छोटे समूह की यात्राएँ · भारत और आगे',
+    'home.heroTitleA': '',
+    'home.heroTitleEm': 'धीरे चलो',
+    'home.heroTitleB': ', भारत देखो।',
+    'home.heroSub':
+      'केरल की हाउसबोट, राजस्थान के किले, हिमालय के दर्रे — और बाली, दुबई व थाईलैंड की कुछ प्यारी सैर। उन लोगों द्वारा तय, जो खुद वहाँ गए हैं।',
+    'home.explorePackages': 'पैकेज देखें',
+    'home.browseDestinations': 'गंतव्य देखें',
+    'home.statTravellers': 'यात्री हमारे साथ गए',
+    'home.statRating': 'यात्रा की औसत रेटिंग',
+    'home.statRoutes': 'हाथ से बने रास्ते',
+    'home.whereNext': 'आगे कहाँ',
+    'home.featuredDestinations': 'चुने हुए गंतव्य',
+    'home.seeAllDestinations': 'सभी 7 गंतव्य देखें',
+    'home.bestSeason': 'सबसे अच्छा मौसम',
+    'home.from': 'मात्र',
+    'home.whyEyebrow': 'सफ़र के साथ क्यों',
+    'home.whyTitleA': 'ऐसी यात्राएँ जो ',
+    'home.whyTitleEm': 'हाथ से बनी',
+    'home.whyTitleB': ' लगें — क्योंकि वे हैं ही।',
+    'home.why1Title': 'हमेशा छोटे समूह',
+    'home.why1Text':
+      'कभी 16 से ज़्यादा यात्री नहीं, आमतौर पर कम। दूसरे दिन तक आप सबके नाम जान लेंगे — और गाइड आपका।',
+    'home.why2Title': 'वहीं रहने वाले गाइड',
+    'home.why2Text':
+      'हमारे यात्रा-नेता उन्हीं जगहों से हैं जहाँ आप जा रहे हैं। सबसे अच्छी चाय की दुकान, शांत दृश्य-बिंदु, वह त्योहार जो किसी ब्रोशर में नहीं — वे जानते हैं।',
+    'home.why3Title': 'ईमानदार दाम',
+    'home.why3Text':
+      'जो दाम दिखता है उसमें कर, रहना, आना-जाना और बताए गए अनुभव शामिल हैं। यात्रा के बीच में कोई “वैकल्पिक” आश्चर्य नहीं।',
+    'home.why4Title': 'अंत तक लचीला',
+    'home.why4Text':
+      'प्रस्थान से 21 दिन पहले तक तिथि बदलना मुफ़्त, और बुकिंग से घर वापसी तक फ़ोन पर एक असली इंसान।',
+    'home.mostLoved': 'सबसे पसंदीदा',
+    'home.popularPackages': 'लोकप्रिय पैकेज',
+    'home.seeAllPackages': 'सभी पैकेज देखें',
+    'home.fromRoad': 'सड़क से',
+    'home.testimonialsTitle': 'यात्री, अपने शब्दों में',
+    'home.storiesEyebrow': 'सड़क से नोट्स',
+    'home.storiesTitle': 'यात्रा की कहानियाँ',
+    'home.readAllStories': 'सभी कहानियाँ पढ़ें',
+    'home.newsletterEyebrow': 'धीमा पत्र',
+    'home.newsletterTitleA': 'महीने में एक पत्र, ',
+    'home.newsletterTitleEm': 'खोलने लायक',
+    'home.newsletterTitleB': '',
+    'home.newsletterText':
+      'नए रास्ते बिकने से पहले, मौसम की प्रस्थान तिथियाँ, और सड़क से एक कहानी। टीम द्वारा लिखा गया, किसी मार्केटिंग विभाग द्वारा नहीं।',
+    'home.newsletterNote': '4,000+ यात्रियों से जुड़ें। एक क्लिक में कभी भी छोड़ें — कोई नाराज़गी नहीं।',
+    'home.ctaTitleA': 'आपकी अगली कहानी शुरू होती है एक ',
+    'home.ctaTitleEm': 'सफ़र',
+    'home.ctaTitleB': ' से।',
+    'home.ctaText':
+      'बताइए आपका दिल किस ओर इशारा कर रहा है और कब — हम एक कार्यदिवस के भीतर तिथियाँ, दाम और एक योजना लेकर जवाब देंगे।',
+
+    // Shared package UI
+    'pkg.days': '{n} दिन',
+    'pkg.from': 'मात्र',
+    'pkg.perPerson': '/ व्यक्ति',
+    'pkg.perPersonTaxes': '/ व्यक्ति, कर सहित',
+    'pkg.reviews': '({n} समीक्षाएँ)',
+    'pkg.review': '({n} समीक्षा)',
+    'pkg.viewItinerary': 'यात्रा-क्रम देखें',
+    'pkg.bookThisTrip': 'यह यात्रा बुक करें',
+    'pkg.india': 'भारत',
+    'pkg.international': 'विदेश',
+
+    // Destinations page
+    'dest.eyebrow': 'गंतव्य',
+    'dest.title': 'सात जगहें जो हम दिल से जानते हैं',
+    'dest.intro':
+      'हम जानबूझकर छोटी सूची रखते हैं। नीचे का हर रास्ता वह है जिस पर हम गए हैं, समय नापा है और फिर गए हैं — ताकि आपको वही योजना मिले जो हम खुद लेते।',
+    'dest.all': 'सभी गंतव्य',
+    'dest.bestSeason': 'सबसे अच्छा मौसम',
+    'dest.tripsFrom': 'यात्राएँ शुरू',
+    'dest.viewTrip': '{n} दिन की यात्रा देखें',
+
+    // Packages page
+    'pkgs.eyebrow': 'पैकेज',
+    'pkgs.title': 'यात्राएँ, शुरू से अंत तक तय',
+    'pkgs.intro':
+      'रहना, आना-जाना, गाइड और मायने रखने वाले अनुभव — एक ईमानदार दाम में। खोजें, छाँटें, पसंदीदा सहेजें, और तैयार हों तो बुक करें।',
+    'pkgs.searchPlaceholder': 'जगह या यात्रा खोजें — जैसे “केरल”, “हनीमून”, “द्वीप”…',
+    'pkgs.region': 'क्षेत्र',
+    'pkgs.allTrips': 'सभी यात्राएँ',
+    'pkgs.duration': 'अवधि',
+    'pkgs.anyLength': 'कोई भी अवधि',
+    'pkgs.upTo5': '5 दिन तक',
+    'pkgs.sixSeven': '6–7 दिन',
+    'pkgs.budget': 'बजट / व्यक्ति',
+    'pkgs.anyBudget': 'कोई भी बजट',
+    'pkgs.under': '{amount} से कम',
+    'pkgs.over': '{amount}+',
+    'pkgs.tripType': 'यात्रा का प्रकार',
+    'pkgs.showing': '{total} में से {shown} यात्राएँ दिख रही हैं',
+    'pkgs.matchingFilters': ' आपके फ़िल्टर से मेल खाती हुई',
+    'pkgs.clearAll': 'सभी फ़िल्टर हटाएँ',
+    'pkgs.noneTitle': 'ऐसी कोई यात्रा नहीं मिली — अभी तक',
+    'pkgs.noneText':
+      'एक-दो फ़िल्टर ढीले करके देखें। या बताइए आप क्या सोच रहे हैं, हम रास्ता आपके आस-पास बनाएँगे।',
+    'pkgs.clearFilters': 'फ़िल्टर हटाएँ',
+    'pkgs.customTrip': 'अपनी यात्रा बनाएँ',
+    'pkgs.freeChanges': '21 दिन पहले तक तिथि बदलना मुफ़्त',
+    'pkgs.offMenu': 'कुछ अलग चाहिए — हनीमून, परिवार का मिलन, अपना खुद का रास्ता?',
+    'pkgs.offMenuLink': 'बताइए, हम बना देंगे।',
+
+    // Package detail
+    'detail.allPackages': '← सभी पैकेज',
+    'detail.theJourney': 'यात्रा',
+    'detail.groupDepartures': 'समूह प्रस्थान',
+    'detail.departuresText':
+      'हमारे छोटे समूह शनिवार को निकलते हैं। एक प्रस्थान चुनिए, वह बुकिंग में आपका इंतज़ार करेगा — या वहाँ अपनी तिथि चुनकर निजी यात्रा करें।',
+    'detail.departing': 'प्रस्थान',
+    'detail.continueBooking': 'बुकिंग पर आगे बढ़ें',
+    'detail.dayByDay': 'दिन-ब-दिन',
+    'detail.day': 'दिन',
+    'detail.included': 'शामिल है',
+    'detail.notIncluded': 'शामिल नहीं है',
+    'detail.reviewsTitle': 'यात्रियों की समीक्षाएँ',
+    'detail.fromReviews': '{n} समीक्षाओं से',
+    'detail.pricePerPerson': 'प्रति व्यक्ति दाम',
+    'detail.taxesTwin': 'कर सहित · दो लोगों के साथ',
+    'detail.duration': 'अवधि',
+    'detail.groupSize': 'समूह का आकार',
+    'detail.bestSeason': 'सबसे अच्छा मौसम',
+    'detail.nextDeparture': 'अगला प्रस्थान',
+    'detail.dateChanges': 'तिथि बदलाव',
+    'detail.freePrior': '21 दिन पहले तक मुफ़्त',
+    'detail.bookDeparture': '{date} का प्रस्थान बुक करें',
+    'detail.askFirst': 'पहले सवाल पूछें',
+    'detail.noPaymentNow':
+      'अभी कोई भुगतान नहीं — हम उपलब्धता पक्की करते हैं, फिर छोटी अग्रिम राशि आपकी सीटें रोकती है।',
+    'detail.notFoundTitle': 'वह यात्रा कहीं भटक गई',
+    'detail.notFoundText': 'जो पैकेज आप खोज रहे हैं वह (अभी) नहीं है।',
+    'detail.browseAll': 'सभी पैकेज देखें',
+
+    // Booking
+    'book.eyebrow': 'अपनी यात्रा बुक करें',
+    'book.intro':
+      'तीन छोटे कदम और आपकी सीटों का अनुरोध हो गया। अभी कोई भुगतान नहीं — पहले हम उपलब्धता पक्की करते हैं।',
+    'book.step1': 'आपकी यात्रा',
+    'book.step2': 'आपकी जानकारी',
+    'book.step3': 'जाँचें और पक्का करें',
+    'book.whenTitle': 'हम कब चल रहे हैं?',
+    'book.groupDepartures': 'समूह प्रस्थान (शनिवार)',
+    'book.ownDate': '…या अपनी तिथि चुनें',
+    'book.privateTrip': '(निजी यात्रा)',
+    'book.howMany': 'कितने यात्री?',
+    'book.continue': 'आगे बढ़ें',
+    'book.backItinerary': 'यात्रा-क्रम पर वापस',
+    'book.whoTitle': 'कौन यात्रा कर रहा है?',
+    'book.whoText':
+      'अभी सिर्फ़ मुख्य यात्री — बाकी सबकी जानकारी हम पक्की करने वाली कॉल पर ले लेंगे।',
+    'book.leadName': 'मुख्य यात्री का नाम',
+    'book.phone': 'फ़ोन / WhatsApp',
+    'book.email': 'ईमेल',
+    'book.notes': 'कुछ जो हमें पता होना चाहिए?',
+    'book.optional': '(वैकल्पिक)',
+    'book.back': 'वापस',
+    'book.reviewBooking': 'बुकिंग जाँचें',
+    'book.reviewTitle': 'एक आखिरी नज़र',
+    'book.confirm': 'बुकिंग पक्की करें',
+    'book.confirming': 'आपकी बुकिंग पक्की हो रही है…',
+    'book.departure': 'प्रस्थान',
+    'book.pickDate': 'तिथि चुनें',
+    'book.travellers': 'यात्री',
+    'book.perPerson': 'प्रति व्यक्ति',
+    'book.total': 'कुल',
+    'book.taxesNoPayment': 'कर सहित · अभी कोई भुगतान नहीं',
+
+    // Enquiry
+    'enq.eyebrow': 'मेरी यात्रा तय करें',
+    'enq.title': 'बताइए आपका दिल किस ओर इशारा कर रहा है',
+    'enq.intro':
+      'अभी दो मिनट, एक कार्यदिवस के भीतर सही योजना। कोई भुगतान नहीं, कोई बाध्यता नहीं — बस आपकी यात्रा पर एक बातचीत।',
+    'enq.whichJourney': 'कौन-सी यात्रा?',
+    'enq.choosePackage': 'पैकेज चुनें…',
+    'enq.customOption': 'अपनी यात्रा — मेरे लिए कुछ बनाएँ',
+    'enq.startDate': 'पसंदीदा शुरूआत की तिथि',
+    'enq.numTravellers': 'यात्रियों की संख्या',
+    'enq.yourName': 'आपका नाम',
+    'enq.phone': 'फ़ोन / WhatsApp',
+    'enq.email': 'ईमेल',
+    'enq.anything': 'कुछ जो हमें पता होना चाहिए?',
+    'enq.send': 'पूछताछ भेजें',
+    'enq.sending': 'आपकी पूछताछ भेजी जा रही है…',
+    'enq.preferTalk': 'बात करना पसंद करेंगे?',
+    'enq.whatNext': 'आगे क्या होता है',
+
+    // Saved
+    'saved.eyebrow': 'सहेजी गई यात्राएँ',
+    'saved.title': 'वे यात्राएँ जिनके आप सपने देख रहे हैं',
+    'saved.emptyTitle': 'अभी कुछ सहेजा नहीं है',
+    'saved.browse': 'पैकेज देखें',
+
+    // Stories
+    'stories.eyebrow': 'यात्रा की कहानियाँ',
+    'stories.title': 'सड़क से नोट्स',
+    'stories.intro':
+      'गाइड, पैकिंग सूची और रास्तों की कठिन कमाई हुई समझ, उन लोगों से जो हमारी यात्राएँ ले जाते हैं — प्रस्थानों के बीच लिखी गईं, आमतौर पर चाय के साथ।',
+    'stories.all': 'सभी कहानियाँ',
+    'stories.readStory': 'कहानी पढ़ें',
+    'stories.minRead': '{n} मिनट में पढ़ें',
+    'stories.by': 'द्वारा',
+    'stories.allStories': '← सभी कहानियाँ',
+    'stories.keepReading': 'पढ़ते रहें',
+    'stories.moreFromRoad': 'सड़क से और',
+
+    // About / FAQ / Gallery headings
+    'about.eyebrow': 'सफ़र के बारे में',
+    'about.title': 'एक छोटी कंपनी, रास्तों की लंबी याद के साथ',
+    'faq.eyebrow': 'सवाल',
+    'faq.title': 'यात्री हमसे जो कुछ पूछते हैं',
+    'gallery.eyebrow': 'गैलरी',
+    'gallery.title': 'हमारे रास्तों से पोस्टकार्ड',
+    'gallery.intro':
+      'नीचे की हर तस्वीर वह जगह है जहाँ हमारे समूह सच में खड़े होते हैं — कोई स्टॉक-फ़ोटो वादा नहीं। किसी भी तस्वीर को छूकर पूरी स्क्रीन पर देखें।',
+    'gallery.all': 'सभी तस्वीरें',
+  },
+};

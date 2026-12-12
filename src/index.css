@@ -10,8 +10,8 @@
   --color-clay-dark: #a44a2a;
   --color-mist: #e7e2d2;
 
-  --font-display: "Fraunces", "Georgia", serif;
-  --font-sans: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Fraunces", "Noto Sans Devanagari", "Georgia", serif;
+  --font-sans: "Outfit", "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
 }
 
 html {
@@ -39,4 +39,10 @@ body {
     color-mix(in srgb, var(--color-ink) 25%, transparent),
     transparent
   );
+}
+
+/* Devanagari shaping breaks under wide letter-spacing (eyebrows/labels);
+   tighten tracking when the UI is in Hindi. */
+html[lang="hi"] [class*="tracking-["] {
+  letter-spacing: 0.04em;
 }
