@@ -1,0 +1,127 @@
+import { Link, useParams } from 'react-router-dom';
+import { packageBySlug, destinationBySlug, formatINR } from '../data/travel.js';
+
+export default function PackageDetail() {
+  const { slug } = useParams();
+  const pkg = packageBySlug(slug);
+
+  if (!pkg) {
+    return (
+      <section className="mx-auto max-w-6xl px-5 pb-24 pt-44 text-center sm:px-8">
+        <h1 className="font-display text-4xl font-medium">That journey has wandered off</h1>
+        <p className="mt-4 text-ink/70">The package you are looking for does not exist (yet).</p>
+        <Link to="/packages" className="mt-8 inline-block rounded-full bg-clay px-7 py-3.5 font-semibold text-cream hover:bg-clay-dark">
+          Browse all packages
+        </Link>
+      </section>
+    );
+  }
+
+  const dest = destinationBySlug(pkg.destinationSlug);
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="relative flex min-h-[72svh] items-end overflow-hidden bg-ink text-cream">
+        <img src={pkg.image} alt={pkg.title} className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-ink/40" />
+        <div className="relative mx-auto w-full max-w-6xl px-5 pb-14 pt-40 sm:px-8">
+          <Link to="/packages" className="text-sm font-semibold text-cream/85 underline decoration-clay decoration-2 underline-offset-4 hover:text-cream">
+            ← All packages
+          </Link>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-sand">
+            {dest?.name} · {dest?.places}
+          </p>
+          <h1 className="mt-3 max-w-3xl font-display text-4xl font-medium leading-tight sm:text-6xl">{pkg.title}</h1>
+          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-cream/85">
+            <li><span className="font-display text-xl text-cream">{pkg.durationDays} days</span></li>
+            <li>★ {pkg.rating} traveller rating</li>
+            <li>{pkg.groupSize}</li>
+            <li>Best season: {dest?.bestSeason}</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.6fr_1fr]">
+        {/* Main column */}
+        <div>
+          <h2 className="font-display text-3xl font-medium">The journey</h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink/80">{pkg.summary}</p>
+          {dest && <p className="mt-4 leading-relaxed text-ink/70">{dest.blurb}</p>}
+
+          <h2 className="mt-14 font-display text-3xl font-medium">Day by day</h2>
+          <ol className="mt-8 space-y-0">
+            {pkg.itinerary.map((d, i) => (
+              <li key={d.day} className="relative flex gap-6 pb-10 last:pb-0">
+                {i < pkg.itinerary.length - 1 && (
+                  <span aria-hidden="true" className="absolute left-[27px] top-14 h-[calc(100%-3.5rem)] w-px bg-ink/15" />
+                )}
+                <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-full bg-pine text-cream">
+                  <span className="text-[10px] font-semibold uppercase tracking-widest text-cream/70">Day</span>
+                  <span className="font-display text-xl font-semibold leading-none">{d.day}</span>
+                </span>
+                <div className="pt-1">
+                  <h3 className="font-display text-2xl font-medium">{d.title}</h3>
+                  <p className="mt-2 max-w-xl leading-relaxed text-ink/75">{d.details}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-16 grid gap-10 sm:grid-cols-2">
+            <div className="rounded-[1.75rem] bg-sand/70 p-7">
+              <h3 className="font-display text-2xl font-medium">Included</h3>
+              <ul className="mt-4 space-y-2.5 text-ink/80">
+                {pkg.inclusions.map((x) => (
+                  <li key={x} className="flex gap-2.5">
+                    <span aria-hidden="true" className="mt-0.5 text-pine">✓</span>
+                    <span>{x}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-[1.75rem] border border-ink/10 p-7">
+              <h3 className="font-display text-2xl font-medium">Not included</h3>
+              <ul className="mt-4 space-y-2.5 text-ink/70">
+                {pkg.exclusions.map((x) => (
+                  <li key={x} className="flex gap-2.5">
+                    <span aria-hidden="true" className="mt-0.5 text-clay">–</span>
+                    <span>{x}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Price / enquiry card */}
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          <div className="rounded-[2rem] bg-ink p-8 text-cream">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cream/60">Price per person</p>
+            <p className="mt-2 font-display text-5xl font-semibold">{formatINR(pkg.price)}</p>
+            <p className="mt-1 text-sm text-cream/65">Taxes included · twin sharing</p>
+            <ul className="mt-7 space-y-3 border-t border-cream/15 pt-7 text-cream/85">
+              <li className="flex justify-between"><span>Duration</span><span className="font-semibold text-cream">{pkg.durationDays} days</span></li>
+              <li className="flex justify-between"><span>Group size</span><span className="font-semibold text-cream">{pkg.groupSize}</span></li>
+              <li className="flex justify-between"><span>Best season</span><span className="font-semibold text-cream">{dest?.bestSeason}</span></li>
+              <li className="flex justify-between"><span>Date changes</span><span className="font-semibold text-cream">Free up to 21 days prior</span></li>
+            </ul>
+            <Link
+              to={`/enquiry?package=${pkg.slug}`}
+              className="mt-8 block rounded-full bg-clay px-6 py-4 text-center font-semibold text-cream transition-colors hover:bg-clay-dark"
+            >
+              Enquire about this trip
+            </Link>
+            <p className="mt-4 text-center text-sm text-cream/60">
+              No payment now — we reply within one working day.
+            </p>
+          </div>
+          <p className="mt-6 px-2 text-sm leading-relaxed text-ink/60">
+            Travelling as a family or a private group? This route can run as a
+            private departure on your dates — mention it in the enquiry.
+          </p>
+        </aside>
+      </section>
+    </>
+  );
+}
