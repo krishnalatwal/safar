@@ -7,6 +7,18 @@ Built as a portfolio project by [Krishna Latwal](https://github.com/krishnalatwa
 Safar is a demo company — the destinations, itineraries and prices are
 realistic, but no actual bookings are taken.
 
+**Live demo:** https://safar-inky.vercel.app
+
+## Status
+
+Deployed on Vercel (free tier) since December 2026. The live deployment
+runs without the optional Supabase backend configured, so packages come
+from the code in `src/data/` and booking/enquiry submissions are delivered
+by email; the admin dashboard and database activate once Supabase is
+connected (steps below). The phone/WhatsApp number shown on the site is
+still a placeholder. Content today: 7 destinations, 7 packages and
+6 travel stories.
+
 ## Features
 
 - **Home** — full-bleed hero, featured destinations in an editorial layout,
@@ -82,8 +94,9 @@ npm run preview   # serve the production build locally
    basic site.
 4. Deploy — `vercel.json` already handles SPA routing, so deep links like
    `/packages/kerala-backwaters` work on refresh.
-5. After deploying, replace `YOUR-DOMAIN.example` in `public/sitemap.xml`
-   and `public/robots.txt` with the live domain.
+5. `public/sitemap.xml` and `public/robots.txt` already point at the live
+   domain (https://safar-inky.vercel.app). If you deploy under a different
+   domain, update both files to match.
 
 ## Connect Supabase (optional backend)
 
