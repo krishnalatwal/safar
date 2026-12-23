@@ -125,8 +125,8 @@ export default function Faq() {
           <h2 className="font-display text-3xl font-medium">Still wondering something?</h2>
           <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink/75">
             Call or WhatsApp{' '}
-            <a className="font-semibold text-pine hover:text-clay" href="tel:+919876543210">
-              +91 98765 43210
+            <a className="font-semibold text-pine hover:text-clay" href="tel:+919650923218">
+              +91 96509 23218
             </a>{' '}
             (Mon–Sat, 10 am – 7 pm IST), or send an enquiry and we will reply
             within one working day.

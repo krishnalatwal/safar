@@ -47,7 +47,7 @@ export default function Footer() {
               <a className="hover:text-sand" href="mailto:hello@safar.travel">hello@safar.travel</a>
             </li>
             <li>
-              <a className="hover:text-sand" href="tel:+919876543210">+91 98765 43210</a>
+              <a className="hover:text-sand" href="tel:+919650923218">+91 96509 23218</a>
             </li>
             <li className="text-cream/70">{t('footer.hours')}</li>
           </ul>

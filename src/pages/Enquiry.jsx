@@ -226,7 +226,7 @@ export default function Enquiry() {
                 <a className="font-semibold text-pine underline" href="mailto:hello@safar.travel">
                   hello@safar.travel
                 </a>{' '}
-                / call <a className="font-semibold text-pine underline" href="tel:+919876543210">+91 98765 43210</a>,
+                / call <a className="font-semibold text-pine underline" href="tel:+919650923218">+91 96509 23218</a>,
                 and mention the trip you picked. Nothing is lost — your details above stay filled in.
               </p>
             </div>
@@ -250,7 +250,7 @@ export default function Enquiry() {
             <h2 className="font-display text-2xl font-medium">{t('enq.preferTalk')}</h2>
             <ul className="mt-4 space-y-3 text-ink/80">
               <li>
-                <a className="font-semibold text-pine hover:text-clay" href="tel:+919876543210">+91 98765 43210</a>
+                <a className="font-semibold text-pine hover:text-clay" href="tel:+919650923218">+91 96509 23218</a>
                 <span className="block text-sm text-ink/60">Mon–Sat, 10 am – 7 pm IST</span>
               </li>
               <li>

@@ -231,7 +231,7 @@ export default function Booking() {
             <p className="font-semibold text-clay-dark">One hiccup — we could not email this booking just now.</p>
             <p className="mt-1">
               Please call or WhatsApp{' '}
-              <a className="font-semibold text-pine underline" href="tel:+919876543210">+91 98765 43210</a>{' '}
+              <a className="font-semibold text-pine underline" href="tel:+919650923218">+91 96509 23218</a>{' '}
               or write to{' '}
               <a className="font-semibold text-pine underline" href="mailto:hello@safar.travel">hello@safar.travel</a>{' '}
               and quote reference <strong>{bookingRef}</strong>. Your seats are held once we confirm on the call.
@@ -580,7 +580,7 @@ export default function Booking() {
           </div>
           <p className="mt-6 px-2 text-sm leading-relaxed text-ink/60">
             Prefer to talk it through? Call{' '}
-            <a className="font-semibold text-pine hover:text-clay" href="tel:+919876543210">+91 98765 43210</a>{' '}
+            <a className="font-semibold text-pine hover:text-clay" href="tel:+919650923218">+91 96509 23218</a>{' '}
             (Mon–Sat, 10 am – 7 pm IST) or{' '}
             <Link to={`/enquiry?package=${pkg.slug}`} className="font-semibold text-pine underline decoration-clay decoration-2 underline-offset-4 hover:text-clay">
               send an enquiry

@@ -3,7 +3,7 @@
  * Uses the placeholder Safar number shown in the footer; swap the number
  * here (and in the footer) when the real business number exists.
  */
-const WHATSAPP_NUMBER = '919876543210';
+const WHATSAPP_NUMBER = '919650923218';
 const PREFILLED = encodeURIComponent(
   'Hi Safar! I am planning a trip and would like some help choosing a journey.'
 );
