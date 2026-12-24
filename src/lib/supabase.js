@@ -17,8 +17,9 @@
  * key in frontend code or env vars.
  */
 
-const url = import.meta.env.VITE_SUPABASE_URL;
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+// Publishable key is public by design; RLS decides what it may do.
+const url = import.meta.env.VITE_SUPABASE_URL || 'https://axvrsdmwulncgyuuocuw.supabase.co';
+const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_qNfsABE4UzDSvulexKX4TA_Dv7Qlzii';
 
 export const supabaseConfigured = Boolean(url && anonKey);
 
