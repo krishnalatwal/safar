@@ -12,9 +12,9 @@ import {
 import { useStore } from '../lib/store.jsx';
 import { RatingLine, TagChips } from '../components/ui.jsx';
 import { saveBooking } from '../lib/supabase.js';
+import { postToFormSubmit } from '../lib/formSubmit.js';
 import { usePageMeta } from '../lib/seo.js';
 
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/krishnalatwal.official@gmail.com';
 
 const inputClass =
   'w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink/35 outline-none transition focus:border-pine focus:ring-2 focus:ring-pine/25';
@@ -154,11 +154,7 @@ export default function Booking() {
     // Email copy via FormSubmit + (when Supabase is connected) a DB row.
     // The hiccup panel shows only if BOTH channels fail; without Supabase
     // this is exactly the Phase 2 behaviour.
-    const emailPromise = fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
-    }).then((res) => res.ok);
+    const emailPromise = postToFormSubmit(payload);
     const dbPromise = saveBooking({
       reference: ref,
       package_slug: pkg.slug,
@@ -233,9 +229,16 @@ export default function Booking() {
               Please call or WhatsApp{' '}
               <a className="font-semibold text-pine underline" href="tel:+919650923218">+91 96509 23218</a>{' '}
               or write to{' '}
-              <a className="font-semibold text-pine underline" href="mailto:hello@safar.travel">hello@safar.travel</a>{' '}
+              <a className="font-semibold text-pine underline" href="mailto:krishnalatwal.official@gmail.com">krishnalatwal.official@gmail.com</a>{' '}
               and quote reference <strong>{bookingRef}</strong>. Your seats are held once we confirm on the call.
             </p>
+            <a
+              className="mt-3 inline-block rounded-full bg-pine px-5 py-2.5 font-semibold text-cream hover:bg-pine-dark"
+              href={`https://wa.me/919650923218?text=${encodeURIComponent(`Hi Safar, I just booked ${pkg.title} for ${formatDateLong(date)} (${travellers} travellers, ${formatINR(total)}). Reference ${bookingRef}. Name: ${details.name.trim()}, Phone: ${details.phone.trim()}`)}`}
+              target="_blank" rel="noreferrer"
+            >
+              Send booking on WhatsApp instead
+            </a>
           </div>
         )}
 

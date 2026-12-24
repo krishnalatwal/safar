@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { saveNewsletterSignup } from '../lib/supabase.js';
 import { useStore } from '../lib/store.jsx';
+import { postToFormSubmit } from '../lib/formSubmit.js';
 
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/krishnalatwal.official@gmail.com';
 
 /**
  * Newsletter signup (Phase 3). Sends via FormSubmit like the enquiry and
@@ -28,15 +28,11 @@ export default function NewsletterForm({ tone = 'light', idSuffix = '' }) {
     setError('');
     setStatus('sending');
 
-    const emailPromise = fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        _subject: 'Safar newsletter signup',
-        Email: value,
-        Source: dark ? 'Footer' : 'Home page',
-      }),
-    }).then((res) => res.ok);
+    const emailPromise = postToFormSubmit({
+      _subject: 'Safar newsletter signup',
+      Email: value,
+      Source: dark ? 'Footer' : 'Home page',
+    });
     const dbPromise = saveNewsletterSignup(value);
     const [emailOk, dbOk] = await Promise.all([
       emailPromise.catch(() => false),

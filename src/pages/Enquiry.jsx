@@ -4,8 +4,8 @@ import { formatINR } from '../data/travel.js';
 import { useStore } from '../lib/store.jsx';
 import { saveEnquiry } from '../lib/supabase.js';
 import { usePageMeta } from '../lib/seo.js';
+import { postToFormSubmit } from '../lib/formSubmit.js';
 
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/krishnalatwal.official@gmail.com';
 
 const inputClass =
   'w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink/35 outline-none transition focus:border-pine focus:ring-2 focus:ring-pine/25';
@@ -80,11 +80,7 @@ export default function Enquiry() {
     // Email copy via FormSubmit + (when Supabase is connected) a DB row.
     // Success if either channel works; without Supabase this is exactly
     // the Phase 2 behaviour.
-    const emailPromise = fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
-    }).then((res) => res.ok);
+    const emailPromise = postToFormSubmit(payload);
     const dbPromise = saveEnquiry({
       package_slug: form.packageSlug,
       package_title: packageName,
