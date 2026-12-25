@@ -184,6 +184,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-1 lg:hidden">
+          <AccountLink onHero={onHero} />
           <SavedLink onHero={onHero} />
           <button
             type="button"
