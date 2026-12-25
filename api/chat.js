@@ -49,7 +49,7 @@ ${catalogue}`;
         model: process.env.GROQ_MODEL || 'openai/gpt-oss-20b',
         messages: [{ role: 'system', content: system }, ...clean],
         temperature: 0.4,
-        max_tokens: 400,
+        max_tokens: 1200,
       }),
     });
     if (!groq.ok) { const detail = await groq.text().catch(() => ''); console.error('Groq error', groq.status, detail.slice(0, 300)); throw new ApiError(502, 'AI_UPSTREAM', `AI is busy right now (${groq.status}). Try again or WhatsApp us.`); }
