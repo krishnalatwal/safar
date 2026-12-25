@@ -128,6 +128,57 @@ function AccountLink({ onHero }) {
   );
 }
 
+
+function OverflowMenu({ onHero }) {
+  const { user, openSignIn, signOut } = useAuth();
+  const { wishlist, t } = useStore();
+  const [open, setOpen] = useState(false);
+  const item = 'flex w-full items-center justify-between px-5 py-2.5 text-left text-sm font-medium text-ink hover:bg-sand';
+  return (
+    <div className="relative">
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-label="More options" aria-expanded={open}
+        className={`flex h-10 w-10 items-center justify-center rounded-full text-xl leading-none ${onHero ? 'text-cream hover:bg-cream/15' : 'text-ink hover:bg-sand'}`}>
+        ⋯
+      </button>
+      {open && (
+        <>
+          <button type="button" aria-label="Close menu" className="fixed inset-0 z-40 cursor-default" onClick={() => setOpen(false)} />
+          <div className="absolute right-0 z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-ink/10 bg-cream py-2 shadow-xl">
+            {user ? (
+              <>
+                <p className="truncate px-5 pb-2 pt-2 text-xs text-ink/50">{user.email}</p>
+                <Link to="/my-trips" className={item} onClick={() => setOpen(false)}>My Trips</Link>
+              </>
+            ) : (
+              <button type="button" className={item} onClick={() => { setOpen(false); openSignIn('Sign in to Safar'); }}>Sign in</button>
+            )}
+            <Link to="/saved" className={item} onClick={() => setOpen(false)}>
+              <span>{t('nav.savedTrips')}</span>{wishlist.length > 0 && <span className="rounded-full bg-clay px-2 py-0.5 text-xs font-bold text-cream">{wishlist.length}</span>}
+            </Link>
+            <div className="my-2 border-t border-ink/10" />
+            <div className="flex items-center justify-between px-5 py-2">
+              <span className="text-sm font-medium text-ink">{t('nav.language')}</span><LangToggle onHero={false} />
+            </div>
+            <div className="flex items-center justify-between px-5 py-2">
+              <span className="text-sm font-medium text-ink">{t('nav.pricesIn')}</span><CurrencyToggle onHero={false} />
+            </div>
+            <div className="my-2 border-t border-ink/10" />
+            {moreLinks.map((l) => (
+              <Link key={l.to} to={l.to} className={item} onClick={() => setOpen(false)}>{t(l.labelKey)}</Link>
+            ))}
+            {user && (
+              <>
+                <div className="my-2 border-t border-ink/10" />
+                <button type="button" className={`${item} text-clay-dark`} onClick={() => { setOpen(false); signOut(); }}>Sign out</button>
+              </>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -171,10 +222,8 @@ export default function Header() {
               {t(l.labelKey)}
             </NavLink>
           ))}
-          <LangToggle onHero={onHero} />
-          <CurrencyToggle onHero={onHero} />
-          <SavedLink onHero={onHero} />
           <AccountLink onHero={onHero} />
+          <OverflowMenu onHero={onHero} />
           <Link
             to="/enquiry"
             className="rounded-full bg-clay px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-clay-dark"
@@ -185,7 +234,7 @@ export default function Header() {
 
         <div className="flex items-center gap-1 lg:hidden">
           <AccountLink onHero={onHero} />
-          <SavedLink onHero={onHero} />
+          <OverflowMenu onHero={onHero} />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
