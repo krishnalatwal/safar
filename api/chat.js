@@ -46,13 +46,13 @@ ${catalogue}`;
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: process.env.GROQ_MODEL || 'openai/gpt-oss-20b',
         messages: [{ role: 'system', content: system }, ...clean],
         temperature: 0.4,
         max_tokens: 400,
       }),
     });
-    if (!groq.ok) throw new ApiError(502, 'AI_UPSTREAM', 'AI is busy right now. Try again or WhatsApp us.');
+    if (!groq.ok) { const detail = await groq.text().catch(() => ''); console.error('Groq error', groq.status, detail.slice(0, 300)); throw new ApiError(502, 'AI_UPSTREAM', `AI is busy right now (${groq.status}). Try again or WhatsApp us.`); }
     const data = await groq.json();
     const reply = data.choices?.[0]?.message?.content?.trim();
     if (!reply) throw new ApiError(502, 'AI_UPSTREAM', 'AI gave no answer. Try again.');
