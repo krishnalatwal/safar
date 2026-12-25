@@ -19,7 +19,7 @@ const inputClass =
   'w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink/35 outline-none transition focus:border-pine focus:ring-2 focus:ring-pine/25';
 const labelClass = 'mb-2 block text-sm font-semibold text-ink/80';
 
-const BOOKING_STATUSES = ['requested', 'confirmed', 'completed', 'cancelled'];
+const BOOKING_STATUSES = ['requested', 'contacted', 'confirmed', 'advance_paid', 'completed', 'cancelled'];
 const ENQUIRY_STATUSES = ['new', 'contacted', 'closed'];
 
 function PageShell({ eyebrow, title, intro, children }) {

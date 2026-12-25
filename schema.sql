@@ -188,3 +188,5 @@ drop policy if exists "admin reads newsletter signups" on public.newsletter_sign
 create policy "admin reads newsletter signups" on public.newsletter_signups for all to authenticated
   using ((auth.jwt() ->> 'email') = 'krishnalatwal.official@gmail.com')
   with check ((auth.jwt() ->> 'email') = 'krishnalatwal.official@gmail.com');
+-- Realtime status updates for My Trips (2026-12-26).
+alter publication supabase_realtime add table public.bookings;
