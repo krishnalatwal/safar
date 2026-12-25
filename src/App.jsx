@@ -19,7 +19,7 @@ import Admin from './pages/Admin.jsx';
 import About from './pages/About.jsx';
 import Faq from './pages/Faq.jsx';
 import Gallery from './pages/Gallery.jsx';
-import WhatsAppButton from './components/WhatsAppButton.jsx';
+import ChatWidget from './components/ChatWidget.jsx';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -54,7 +54,7 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
-        <WhatsAppButton />
+        <ChatWidget />
         <SignInModal />
       </div>
     </AuthProvider>
