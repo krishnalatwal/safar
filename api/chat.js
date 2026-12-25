@@ -24,12 +24,12 @@ export default async function handler(req, res) {
 
     const { data: packages } = await db()
       .from('packages')
-      .select('slug,title,destination,price,days,rating,blurb')
+      .select('slug,title,destination_slug,price,duration_days,summary')
       .eq('active', true)
       .order('sort_order');
 
     const catalogue = (packages || [])
-      .map((p) => `- ${p.title} (${p.destination}, ${p.days} days, ₹${p.price} per person, rated ${p.rating}) — ${p.blurb} Link: /packages/${p.slug}`)
+      .map((p) => `- ${p.title} (${p.destination_slug}, ${p.duration_days} days, ₹${p.price} per person) — ${p.summary} Link: /packages/${p.slug}`)
       .join('\n');
 
     const system = `You are Safar AI, the friendly travel assistant for Safar Travel Co., an Indian travel company.
