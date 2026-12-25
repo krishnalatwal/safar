@@ -161,6 +161,6 @@ insert into public.packages (slug, destination_slug, title, duration_days, price
 
 -- Table privileges (RLS policies above still control row access).
 grant select on public.packages to anon, authenticated;
-grant insert on public.enquiries, public.bookings, public.newsletter_signups to anon, authenticated;
+grant insert on public.enquiries, public.bookings, public.newsletter_signups to authenticated; -- anon writes revoked 2026-12-25: API (service_role) is the only write path
 grant select, insert, update, delete on public.enquiries, public.bookings, public.packages, public.newsletter_signups to authenticated;
 grant select, insert, update, delete on public.enquiries, public.bookings, public.packages, public.newsletter_signups to service_role;
