@@ -164,3 +164,27 @@ grant select on public.packages to anon, authenticated;
 grant insert on public.enquiries, public.bookings, public.newsletter_signups to authenticated; -- anon writes revoked 2026-12-25: API (service_role) is the only write path
 grant select, insert, update, delete on public.enquiries, public.bookings, public.packages, public.newsletter_signups to authenticated;
 grant select, insert, update, delete on public.enquiries, public.bookings, public.packages, public.newsletter_signups to service_role;
+
+-- Customer accounts (2026-12-25): bookings belong to a user, own-rows RLS.
+alter table public.bookings add column if not exists user_id uuid references auth.users(id);
+create index if not exists bookings_user_id_idx on public.bookings (user_id);
+drop policy if exists "customers read own bookings" on public.bookings;
+create policy "customers read own bookings" on public.bookings
+  for select to authenticated using (auth.uid() = user_id);
+-- Admin policies must not apply to every signed-in customer: restrict to owner email.
+drop policy if exists "admin manages bookings" on public.bookings;
+create policy "admin manages bookings" on public.bookings for all to authenticated
+  using ((auth.jwt() ->> 'email') = 'krishnalatwal.official@gmail.com')
+  with check ((auth.jwt() ->> 'email') = 'krishnalatwal.official@gmail.com');
+drop policy if exists "admin manages enquiries" on public.enquiries;
+create policy "admin manages enquiries" on public.enquiries for all to authenticated
+  using ((auth.jwt() ->> 'email') = 'krishnalatwal.official@gmail.com')
+  with check ((auth.jwt() ->> 'email') = 'krishnalatwal.official@gmail.com');
+drop policy if exists "admin manages packages" on public.packages;
+create policy "admin manages packages" on public.packages for all to authenticated
+  using ((auth.jwt() ->> 'email') = 'krishnalatwal.official@gmail.com')
+  with check ((auth.jwt() ->> 'email') = 'krishnalatwal.official@gmail.com');
+drop policy if exists "admin reads newsletter signups" on public.newsletter_signups;
+create policy "admin reads newsletter signups" on public.newsletter_signups for all to authenticated
+  using ((auth.jwt() ->> 'email') = 'krishnalatwal.official@gmail.com')
+  with check ((auth.jwt() ->> 'email') = 'krishnalatwal.official@gmail.com');

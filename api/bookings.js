@@ -4,7 +4,15 @@
 import { db } from '../lib/server/supabaseAdmin.js';
 import { validateBooking, isBot } from '../lib/server/validate.js';
 import { rateLimit, requireMethod } from '../lib/server/rateLimit.js';
-import { notFound, conflict, sendError } from '../lib/server/errors.js';
+import { notFound, conflict, sendError, ApiError } from '../lib/server/errors.js';
+
+async function requireUser(req) {
+  const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+  if (!token) throw new ApiError(401, 'UNAUTHENTICATED', 'Sign in to book.');
+  const { data, error } = await db().auth.getUser(token);
+  if (error || !data.user) throw new ApiError(401, 'UNAUTHENTICATED', 'Session expired. Sign in again.');
+  return data.user;
+}
 
 function makeReference() {
   const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -22,6 +30,7 @@ export default async function handler(req, res) {
       // Pretend success so bots learn nothing.
       return res.status(201).json({ reference: makeReference(), status: 'requested' });
     }
+    const user = await requireUser(req);
     const dto = validateBooking(body);
 
     const { data: pkg, error: pkgError } = await db()
@@ -48,6 +57,7 @@ export default async function handler(req, res) {
       phone: dto.phone,
       email: dto.email,
       notes: dto.notes,
+      user_id: user.id,
     });
     if (error) {
       if (error.code === '23505') throw conflict('Duplicate booking. Please retry.');

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useStore } from '../lib/store.jsx';
+import { useAuth } from '../lib/auth.jsx';
 
 const links = [
   { to: '/', labelKey: 'nav.home' },
@@ -110,6 +111,23 @@ function SavedLink({ onHero }) {
   );
 }
 
+function AccountLink({ onHero }) {
+  const { user, openSignIn } = useAuth();
+  if (user) {
+    return (
+      <Link to="/my-trips" className={`rounded-full border px-4 py-2 text-sm font-semibold ${onHero ? 'border-cream/40 text-cream hover:bg-cream/15' : 'border-ink/15 text-ink hover:bg-sand'}`}>
+        My Trips
+      </Link>
+    );
+  }
+  return (
+    <button type="button" onClick={() => openSignIn('Sign in to Safar')}
+      className={`rounded-full border px-4 py-2 text-sm font-semibold ${onHero ? 'border-cream/40 text-cream hover:bg-cream/15' : 'border-ink/15 text-ink hover:bg-sand'}`}>
+      Sign in
+    </button>
+  );
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -156,6 +174,7 @@ export default function Header() {
           <LangToggle onHero={onHero} />
           <CurrencyToggle onHero={onHero} />
           <SavedLink onHero={onHero} />
+          <AccountLink onHero={onHero} />
           <Link
             to="/enquiry"
             className="rounded-full bg-clay px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-clay-dark"

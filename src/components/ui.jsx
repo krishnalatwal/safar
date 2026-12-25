@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { destinationBySlug, packageRating, tripTypeLabel } from '../data/travel.js';
 import { useStore } from '../lib/store.jsx';
+import { useAuth } from '../lib/auth.jsx';
 
 /** Row of 5 stars; `value` may be fractional (partial fill via clip). */
 export function Stars({ value, className = 'h-4 w-4' }) {
@@ -28,6 +29,7 @@ export function Stars({ value, className = 'h-4 w-4' }) {
 /** Heart toggle for the wishlist. `tone` picks colours for photo vs plain bg. */
 export function WishlistButton({ slug, title, tone = 'photo', className = '' }) {
   const { isSaved, toggleSaved } = useStore();
+  const { user, openSignIn } = useAuth();
   const saved = isSaved(slug);
   const styles =
     tone === 'photo'
@@ -43,6 +45,7 @@ export function WishlistButton({ slug, title, tone = 'photo', className = '' }) 
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
+        if (!user && !saved) openSignIn('Sign in to save this trip');
         toggleSaved(slug);
       }}
       aria-pressed={saved}

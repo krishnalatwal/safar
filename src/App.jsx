@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { StoreProvider } from './lib/store.jsx';
+import { AuthProvider } from './lib/auth.jsx';
+import SignInModal from './components/SignInModal.jsx';
+import MyTrips from './pages/MyTrips.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
@@ -27,6 +30,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <StoreProvider>
+      <AuthProvider>
       <div className="flex min-h-screen flex-col">
         <ScrollToTop />
         <Header />
@@ -42,6 +46,7 @@ export default function App() {
             <Route path="/stories" element={<Stories />} />
             <Route path="/stories/:slug" element={<StoryDetail />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/my-trips" element={<MyTrips />} />
             <Route path="/about" element={<About />} />
             <Route path="/faq" element={<Faq />} />
             <Route path="/gallery" element={<Gallery />} />
@@ -50,7 +55,9 @@ export default function App() {
         </main>
         <Footer />
         <WhatsAppButton />
+        <SignInModal />
       </div>
+    </AuthProvider>
     </StoreProvider>
   );
 }

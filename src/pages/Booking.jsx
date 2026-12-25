@@ -14,6 +14,8 @@ import { RatingLine, TagChips } from '../components/ui.jsx';
 import { createBooking } from '../lib/api.js';
 import { postToFormSubmit } from '../lib/formSubmit.js';
 import { usePageMeta } from '../lib/seo.js';
+import { useAuth } from '../lib/auth.jsx';
+import { useEffect } from 'react';
 
 
 const inputClass =
@@ -71,6 +73,7 @@ export default function Booking() {
   const { slug } = useParams();
   const [params] = useSearchParams();
   const { money, currency, findPackage, t } = useStore();
+  const { user, loading: authLoading, openSignIn, accessToken } = useAuth();
   const pkg = findPackage(slug);
 
   const departures = useMemo(() => upcomingDepartures(4), []);
@@ -130,6 +133,11 @@ export default function Booking() {
     return Object.keys(err).length === 0;
   }
 
+  useEffect(() => {
+    if (!authLoading && !user) openSignIn('Sign in to book this journey', `/book/${slug}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading, user]);
+
   async function confirmBooking() {
     const ref = makeBookingRef();
     setBookingRef(ref);
@@ -154,6 +162,7 @@ export default function Booking() {
     // Durable save first via Safar API (server validates + reprices);
     // FormSubmit email is only an alert copy.
     const apiResult = await createBooking({
+      accessToken: await accessToken(),
       packageSlug: pkg.slug,
       departureDate: date,
       travellers,
