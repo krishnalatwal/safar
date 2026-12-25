@@ -1,6 +1,6 @@
 import { db } from '../lib/server/supabaseAdmin.js';
 import { rateLimit } from '../lib/server/rateLimit.js';
-import { handleError, ApiError } from '../lib/server/errors.js';
+import { sendError, ApiError } from '../lib/server/errors.js';
 
 /**
  * POST /api/chat — Safar AI assistant.
@@ -10,7 +10,7 @@ import { handleError, ApiError } from '../lib/server/errors.js';
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: { code: 'METHOD', message: 'POST only' } });
   try {
-    rateLimit(req, { limit: 20 });
+    rateLimit(req);
     const key = process.env.GROQ_API_KEY;
     if (!key) throw new ApiError(503, 'AI_NOT_CONFIGURED', 'AI assistant is not configured yet.');
 
@@ -58,6 +58,6 @@ ${catalogue}`;
     if (!reply) throw new ApiError(502, 'AI_UPSTREAM', 'AI gave no answer. Try again.');
     return res.status(200).json({ reply });
   } catch (err) {
-    return handleError(res, err);
+    return sendError(res, err);
   }
 }
