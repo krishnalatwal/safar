@@ -577,6 +577,26 @@ export default function Admin() {
 
   if (!session) return <LoginForm onSignedIn={setSession} />;
 
+  // One admin only. Everyone else is a customer — send them to My Trips.
+  const ADMIN_EMAIL = 'krishnalatwal.official@gmail.com';
+  if (session.user?.email !== ADMIN_EMAIL) {
+    return (
+      <PageShell eyebrow="Admin" title="Staff only">
+        <div className="mx-auto max-w-md py-10 text-center">
+          <p className="text-lg text-ink/70">
+            You are signed in as <strong className="text-ink">{session.user?.email}</strong>.
+            This area is for Safar staff. Your bookings live in My Trips.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link to="/my-trips" className="rounded-full bg-clay px-7 py-3 font-semibold text-cream hover:bg-clay-dark">Go to My Trips</Link>
+            <button type="button" onClick={async () => { const supabase = await getSupabase(); await supabase?.auth.signOut(); setSession(null); }}
+              className="rounded-full border-2 border-pine px-7 py-3 font-semibold text-pine hover:bg-pine hover:text-cream">Sign out</button>
+          </div>
+        </div>
+      </PageShell>
+    );
+  }
+
   return (
     <Dashboard
       session={session}
