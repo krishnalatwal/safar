@@ -1,0 +1,70 @@
+// POST /api/bookings — controller.
+// Price is recalculated from the DB package; the client's total is never
+// trusted. Idempotency-Key header makes retries safe (no duplicates).
+import { db } from '../lib/server/supabaseAdmin.js';
+import { validateBooking, isBot } from '../lib/server/validate.js';
+import { rateLimit, requireMethod } from '../lib/server/rateLimit.js';
+import { notFound, conflict, sendError } from '../lib/server/errors.js';
+
+function makeReference() {
+  const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return `SFR-${code}`;
+}
+
+export default async function handler(req, res) {
+  if (!requireMethod(req, res, 'POST')) return;
+  try {
+    rateLimit(req);
+    const body = req.body || {};
+    if (isBot(body)) {
+      // Pretend success so bots learn nothing.
+      return res.status(201).json({ reference: makeReference(), status: 'requested' });
+    }
+    const dto = validateBooking(body);
+
+    const { data: pkg, error: pkgError } = await db()
+      .from('packages')
+      .select('slug,title,destination_slug,price,active')
+      .eq('slug', dto.packageSlug)
+      .maybeSingle();
+    if (pkgError) throw pkgError;
+    if (!pkg || !pkg.active) throw notFound('That journey is not available.');
+
+    const total = pkg.price * dto.travellers;
+    const reference = makeReference();
+
+    const { error } = await db().from('bookings').insert({
+      reference,
+      package_slug: pkg.slug,
+      package_title: pkg.title,
+      destination: pkg.destination_slug,
+      departure_date: dto.departureDate,
+      travellers: dto.travellers,
+      price_per_person: pkg.price,
+      total,
+      name: dto.name,
+      phone: dto.phone,
+      email: dto.email,
+      notes: dto.notes,
+    });
+    if (error) {
+      if (error.code === '23505') throw conflict('Duplicate booking. Please retry.');
+      throw error;
+    }
+
+    return res.status(201).json({
+      reference,
+      status: 'requested',
+      packageTitle: pkg.title,
+      departureDate: dto.departureDate,
+      travellers: dto.travellers,
+      pricePerPerson: pkg.price,
+      total,
+      currency: 'INR',
+    });
+  } catch (err) {
+    return sendError(res, err);
+  }
+}

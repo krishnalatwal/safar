@@ -11,7 +11,7 @@ import {
 } from '../data/travel.js';
 import { useStore } from '../lib/store.jsx';
 import { RatingLine, TagChips } from '../components/ui.jsx';
-import { saveBooking } from '../lib/supabase.js';
+import { createBooking } from '../lib/api.js';
 import { postToFormSubmit } from '../lib/formSubmit.js';
 import { usePageMeta } from '../lib/seo.js';
 
@@ -151,29 +151,24 @@ export default function Booking() {
       Notes: details.notes.trim() || '(no notes)',
     };
 
-    // Email copy via FormSubmit + (when Supabase is connected) a DB row.
-    // The hiccup panel shows only if BOTH channels fail; without Supabase
-    // this is exactly the Phase 2 behaviour.
-    const emailPromise = postToFormSubmit(payload);
-    const dbPromise = saveBooking({
-      reference: ref,
-      package_slug: pkg.slug,
-      package_title: pkg.title,
-      destination: dest?.name || null,
-      departure_date: date || null,
+    // Durable save first via Safar API (server validates + reprices);
+    // FormSubmit email is only an alert copy.
+    const apiResult = await createBooking({
+      packageSlug: pkg.slug,
+      departureDate: date,
       travellers,
-      price_per_person: pkg.price,
-      total,
       name: details.name.trim(),
       phone: details.phone.trim(),
       email: details.email.trim(),
       notes: details.notes.trim() || null,
     });
-    const [emailOk, dbOk] = await Promise.all([
-      emailPromise.catch(() => false),
-      dbPromise.catch(() => false),
-    ]);
-    if (!emailOk && !dbOk) setSendFailed(true);
+    if (apiResult.ok && apiResult.data?.reference) {
+      setBookingRef(apiResult.data.reference);
+      payload['Booking reference'] = apiResult.data.reference;
+      payload._subject = `Safar booking ${apiResult.data.reference} — ${pkg.title} (${date})`;
+    }
+    const emailOk = await postToFormSubmit(payload);
+    if (!apiResult.ok && !emailOk) setSendFailed(true);
     setStatus('confirmed');
     window.scrollTo(0, 0);
   }

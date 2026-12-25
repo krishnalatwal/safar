@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { saveNewsletterSignup } from '../lib/supabase.js';
+import { subscribeNewsletter } from '../lib/api.js';
 import { useStore } from '../lib/store.jsx';
 import { postToFormSubmit } from '../lib/formSubmit.js';
 
@@ -33,7 +33,7 @@ export default function NewsletterForm({ tone = 'light', idSuffix = '' }) {
       Email: value,
       Source: dark ? 'Footer' : 'Home page',
     });
-    const dbPromise = saveNewsletterSignup(value);
+    const dbPromise = subscribeNewsletter(value).then((r) => r.ok);
     const [emailOk, dbOk] = await Promise.all([
       emailPromise.catch(() => false),
       dbPromise.catch(() => false),

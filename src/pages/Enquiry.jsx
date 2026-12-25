@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { formatINR } from '../data/travel.js';
 import { useStore } from '../lib/store.jsx';
-import { saveEnquiry } from '../lib/supabase.js';
+import { createEnquiry } from '../lib/api.js';
 import { usePageMeta } from '../lib/seo.js';
 import { postToFormSubmit } from '../lib/formSubmit.js';
 
@@ -77,25 +77,19 @@ export default function Enquiry() {
       ...(chosen ? { 'Listed price per person': formatINR(chosen.price) } : {}),
     };
 
-    // Email copy via FormSubmit + (when Supabase is connected) a DB row.
-    // Success if either channel works; without Supabase this is exactly
-    // the Phase 2 behaviour.
-    const emailPromise = postToFormSubmit(payload);
-    const dbPromise = saveEnquiry({
-      package_slug: form.packageSlug,
-      package_title: packageName,
-      preferred_date: form.date || null,
-      travellers: Number(form.travellers) || null,
-      name: form.name.trim(),
-      phone: form.phone.trim(),
-      email: form.email.trim(),
-      message: form.message.trim() || null,
-    });
-    const [emailOk, dbOk] = await Promise.all([
-      emailPromise.catch(() => false),
-      dbPromise.catch(() => false),
+    const [apiResult, emailOk] = await Promise.all([
+      createEnquiry({
+        packageSlug: form.packageSlug === 'custom' ? null : form.packageSlug,
+        preferredDate: form.date || null,
+        travellers: Number(form.travellers) || null,
+        name: form.name.trim(),
+        phone: form.phone.trim() || null,
+        email: form.email.trim() || null,
+        message: form.message.trim() || null,
+      }),
+      postToFormSubmit(payload),
     ]);
-    setStatus(emailOk || dbOk ? 'sent' : 'failed');
+    setStatus(apiResult.ok || emailOk ? 'sent' : 'failed');
   }
 
   if (status === 'sent') {
