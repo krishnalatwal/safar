@@ -163,3 +163,4 @@ insert into public.packages (slug, destination_slug, title, duration_days, price
 grant select on public.packages to anon, authenticated;
 grant insert on public.enquiries, public.bookings, public.newsletter_signups to anon, authenticated;
 grant select, insert, update, delete on public.enquiries, public.bookings, public.packages, public.newsletter_signups to authenticated;
+grant select, insert, update, delete on public.enquiries, public.bookings, public.packages, public.newsletter_signups to service_role;
