@@ -9,9 +9,16 @@ import { notFound, conflict, sendError, ApiError } from '../lib/server/errors.js
 async function requireUser(req) {
   const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   if (!token) throw new ApiError(401, 'UNAUTHENTICATED', 'Sign in to book.');
-  const { data, error } = await db().auth.getUser(token);
-  if (error || !data.user) throw new ApiError(401, 'UNAUTHENTICATED', 'Session expired. Sign in again.');
-  return data.user;
+  // Verify directly with Supabase Auth (the DB client's fetch strips
+  // Authorization for sb_ keys, which would break getUser).
+  const res = await fetch('https://axvrsdmwulncgyuuocuw.supabase.co/auth/v1/user', {
+    headers: {
+      apikey: 'sb_publishable_qNfsABE4UzDSvulexKX4TA_Dv7Qlzii',
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  if (!res.ok) throw new ApiError(401, 'UNAUTHENTICATED', 'Session expired. Sign in again.');
+  return res.json();
 }
 
 function makeReference() {

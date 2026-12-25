@@ -177,7 +177,7 @@ export default function Booking() {
       payload._subject = `Safar booking ${apiResult.data.reference} — ${pkg.title} (${date})`;
     }
     const emailOk = await postToFormSubmit(payload);
-    if (!apiResult.ok && !emailOk) setSendFailed(true);
+    if (!apiResult.ok) setSendFailed(true);
     setStatus('confirmed');
     window.scrollTo(0, 0);
   }
