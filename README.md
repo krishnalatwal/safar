@@ -11,13 +11,12 @@ realistic, but no actual bookings are taken.
 
 ## Status
 
-Deployed on Vercel (free tier) since December 2026. The live deployment
-runs without the optional Supabase backend configured, so packages come
-from the code in `src/data/` and booking/enquiry submissions are delivered
-by email; the admin dashboard and database activate once Supabase is
-connected (steps below). The phone/WhatsApp number shown on the site is
-still a placeholder. Content today: 7 destinations, 7 packages and
-6 travel stories.
+A complete system, live on free tiers: storefront, customer accounts
+(Google + email OTP), bookings through a validated backend API into
+Postgres with row-level security, My Trips with live status tracking,
+a one-admin staff dashboard, and an AI assistant grounded on the live
+package catalogue. **Full design: [ARCHITECTURE.md](./ARCHITECTURE.md).**
+Content today: 7 destinations, 7 packages and 6 travel stories.
 
 ## Features
 
